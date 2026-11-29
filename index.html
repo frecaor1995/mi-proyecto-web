@@ -237,6 +237,11 @@ body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{
 .nav-est:hover{background:rgba(0,170,255,.1);box-shadow:0 0 18px rgba(0,170,255,.3)}
 .nav-est svg{flex-shrink:0}
 @media(max-width:420px){.nav-est{padding:8px 10px}.nav-est span{display:none}}
+/* Mobile: keep the EN/ES switch fully on screen */
+@media(max-width:640px){.lang-switch .lang-btn{padding:6px 10px}.lang-switch{flex-shrink:0}}
+@media(max-width:420px){#navbar{padding:14px 12px!important}.nav-cta{gap:6px!important}.nav-est,.nav-academy{padding:7px 8px}#navbar .logo{gap:8px;min-width:0}#navbar .logo-img{width:38px;height:38px}#navbar .logo-text{font-size:12px}#navbar .logo-sub{font-size:8px;letter-spacing:.06em}}
+@media(max-width:400px){#navbar .logo-sub{display:none}}
+@media(max-width:360px){#navbar .logo-text{display:none}.lang-switch .lang-btn{padding:5px 8px}}
 .hero-est{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 18px;border-radius:12px;background:rgba(0,170,255,.1);border:1px solid rgba(0,170,255,.35);color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}
 .hero-est:hover{background:rgba(0,170,255,.2)}
 .hero-est b{color:var(--blue)}
