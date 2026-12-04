@@ -741,7 +741,7 @@ function render(){
   document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(t[k]!=null)el.innerHTML=t[k];});
   document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===L)});
   var okN=JOBS.filter(function(j){return j.status==="ok"}).length;
-  document.getElementById("sTotal").textContent=JOBS.length;document.getElementById("sOk").textContent=okN;document.getElementById("sPend").textContent=JOBS.length-okN;
+  document.getElementById("sTotal").textContent=JOBS.length;document.getElementById("sOk").textContent=okN;document.getElementById("sPend").textContent=JOBS.length-okN;document.getElementById("sPend").parentNode.style.display=(JOBS.length-okN)?"":"none";
   var list=JOBS.filter(function(j){return (F.lvl==="all"||j.lvl===F.lvl)&&(F.zone==="all"||j.zone===F.zone)&&(!F.ok||j.status==="ok")})
     .sort(function(a,b){return (a.status==="ok"?0:1)-(b.status==="ok"?0:1)});
   var h=list.map(function(j){var ok=j.status==="ok";return '<article class="job'+(ok?' ok':'')+'"><div class="job-top"><div><div class="lvl">'+t.lv[j.lvl]+(j.new?'<span class="new">'+t.nw+'</span>':'')+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+(ok?'ok">✔ '+t.ok:'pend">'+t.pend)+'</span></div>'+
