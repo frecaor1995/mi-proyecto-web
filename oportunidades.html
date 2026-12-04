@@ -51,7 +51,7 @@ h1 em{font-style:normal;color:var(--yellow)}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .stat b{display:block;font-family:'Syne',sans-serif;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted);font-weight:600}
-.stat.ok b{color:var(--green)}.stat.pend b{color:var(--orange)}
+.stat.ok b{color:var(--green)}.stat.pend b{color:var(--blue)}
 @media(max-width:540px){.stat b{font-size:24px}.stat{padding:12px}}
 .notice{margin:24px 0 0;padding:16px 18px;border-radius:16px;background:rgba(0,170,255,.08);border:1px solid rgba(0,170,255,.3);font-size:14px;color:#dbe9f5;max-width:820px}
 .notice b{color:#fff}
@@ -70,11 +70,12 @@ main{padding:28px 0 64px}
 .job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .badge{flex-shrink:0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:100px;white-space:nowrap}
 .badge.ok{background:rgba(34,197,94,.14);color:var(--green)}
-.badge.pend{background:rgba(255,154,31,.14);color:var(--orange)}
+.badge.pend{background:rgba(0,170,255,.14);color:var(--blue)}
+.new{display:inline-block;margin-left:8px;font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:100px;background:var(--yellow);color:#0a0f1e;vertical-align:2px}
 .lvl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
 .job h3{font-family:'Syne',sans-serif;font-size:19px;line-height:1.2}
 .co{font-size:14px;color:var(--muted);margin-top:4px}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.facts{display:grid;grid-template-columns:minmax(78px,auto) 1fr;gap:6px 14px;font-size:14px}
 .facts dt{color:var(--faint);font-weight:600}
 .facts dd{color:#e8eef6}
 .facts dd.na{color:var(--faint);font-style:italic}
@@ -119,7 +120,7 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
     <div class="stats">
       <div class="stat"><b id="sTotal">0</b><span data-i="sTotal">vacantes en la lista</span></div>
       <div class="stat ok"><b id="sOk">0</b><span data-i="sOk">verificadas</span></div>
-      <div class="stat pend"><b id="sPend">0</b><span data-i="sPend">por confirmar</span></div>
+      <div class="stat pend"><b id="sPend">0</b><span data-i="sPend">con formulario activo</span></div>
     </div>
     <div class="notice" data-i="notice"><b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.</div>
   </div>
@@ -130,10 +131,14 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
     <button class="f" data-f="lvl" data-v="all" aria-pressed="true" data-i="fAll">Todos</button>
     <button class="f" data-f="lvl" data-v="aprendiz" aria-pressed="false" data-i="fApr">Aprendiz</button>
     <button class="f" data-f="lvl" data-v="journeyman" aria-pressed="false">Journeyman</button>
-    <button class="f" data-f="lvl" data-v="supervision" aria-pressed="false" data-i="fSup">Foreman / Master</button>
+    <button class="f" data-f="lvl" data-v="supervision" aria-pressed="false" data-i="fSup">Foreman / Superintendente</button>
+    <button class="f" data-f="lvl" data-v="otros" aria-pressed="false" data-i="fOtr">Otros puestos</button>
     <span class="sep"></span>
     <button class="f" data-f="zone" data-v="all" aria-pressed="true" data-i="fZall">Todo Texas</button>
     <button class="f" data-f="zone" data-v="houston" aria-pressed="false" data-i="fZhou">Área de Houston</button>
+    <button class="f" data-f="zone" data-v="dfw" aria-pressed="false">Dallas–Fort Worth</button>
+    <button class="f" data-f="zone" data-v="austin" aria-pressed="false">Austin</button>
+    <button class="f" data-f="zone" data-v="sa" aria-pressed="false">San Antonio</button>
     <span class="sep"></span>
     <button class="f tog" id="onlyOk" aria-pressed="false" data-i="fOk">✔ Solo verificadas</button>
   </div>
@@ -158,7 +163,7 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
         <a class="btn btn-yellow" href="/academy" data-i="startB">Ver los videos en Academy</a>
       </div>
     </div>
-    <p class="legal" data-i="legal">Información recopilada de publicaciones públicas de los empleadores. «Verificada» significa que una persona de Fly Electric Academy revisó la vacante en la fuente oficial en la fecha indicada; puede cerrarse en cualquier momento. «Por confirmar» significa que la encontramos pero aún no la revisamos. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.</p>
+    <p class="legal" data-i="legal">Información recopilada de publicaciones públicas de los empleadores. «Verificada» significa que una persona de Fly Electric Academy revisó la vacante en la fuente oficial en la fecha indicada. «Formulario activo» significa que en esa fecha el formulario oficial de aplicación del empleador estaba visible; una persona todavía no la revisa. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.</p>
   </div>
 </main>
 
@@ -173,36 +178,558 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
 /* Actualizar aquí cada semana. Sin nombres ni correos personales: solo el enlace oficial. */
 var UPDATED = "2026-12-03";
 var JOBS = /*OPP_DATA*/[
- {"id":"dp-4506660009","lvl":"aprendiz","zone":"austin","status":"ok","verified":"2026-11-27","checked":"2026-12-03",
-  "title":{"es":"Aprendiz electricista","en":"Apprentice Electrician"},"company":"DP Electric","city":"Greater Austin Metro, TX",
-  "license":{"es":"Licencia de aprendiz · TDLR","en":"Apprentice license · TDLR"},"pay":null,"schedule":null,"exp":null,
-  "url":"https://job-boards.greenhouse.io/dpelectric/jobs/4506660009"},
- {"id":"fsg-2513","lvl":"supervision","zone":"houston","status":"pend","verified":null,"checked":"2026-12-03",
-  "title":{"es":"Foreman eléctrico · proyectos pequeños","en":"Small Projects Electrical Foreman"},"company":"Facility Solutions Group (FSG)","city":"Houston, TX",
-  "license":{"es":"Licencia de Master · TDLR (según la publicación)","en":"Master license · TDLR (per posting)"},"pay":"$33–38/hr","schedule":{"es":"Tiempo completo","en":"Full time"},"exp":null,
-  "url":"https://careers-fsg.icims.com/jobs/2513/small-projects-electrical-foreman/job"},
- {"id":"gmea-hou","lvl":"journeyman","zone":"houston","status":"pend","verified":null,"checked":"2026-12-03",
-  "title":{"es":"Electricista Journeyman","en":"Journeyman Electrician"},"company":"GMEA Services","city":"Houston, TX",
-  "license":{"es":"Licencia de Journeyman · TDLR","en":"Journeyman license · TDLR"},"pay":null,"schedule":{"es":"Tiempo completo","en":"Full time"},"exp":null,
-  "url":"https://gmeaservices.applytojob.com/apply/ogRwBvMuEa/Journeyman-Electrician"},
- {"id":"gmea-katy","lvl":"aprendiz","zone":"houston","status":"pend","verified":null,"checked":"2026-12-03",
-  "title":{"es":"Aprendiz electricista","en":"Apprentice Electrician"},"company":"GMEA Services","city":"Katy, TX",
-  "license":null,"pay":null,"schedule":{"es":"Tiempo completo","en":"Full time"},"exp":null,
-  "url":"https://gmeaservices.applytojob.com/apply/sbwhEoSuJQ/Apprentice-Electrician"},
- {"id":"kenmor","lvl":"aprendiz","zone":"houston","status":"pend","verified":null,"checked":"2026-12-03",
-  "title":{"es":"Aprendiz electricista","en":"Apprentice Electrician"},"company":"KenMor Electric","city":"Houston, TX",
-  "license":{"es":"Licencia de aprendiz · TDLR","en":"Apprentice license · TDLR"},"pay":null,"schedule":{"es":"Tiempo completo","en":"Full time"},"exp":null,
-  "url":"https://kenmor.applytojob.com/apply/MwvG6ziYVz/Apprentice-Electrician"},
- {"id":"fsg-2524","lvl":"aprendiz","zone":"houston","status":"pend","verified":null,"checked":"2026-12-03",
-  "title":{"es":"Aprendiz electricista de servicio","en":"Service Apprentice Electrician"},"company":"Facility Solutions Group (FSG)","city":"Houston, TX",
-  "license":{"es":"Licencia de aprendiz · TDLR","en":"Apprentice license · TDLR"},"pay":"$18–25/hr","schedule":{"es":"Tiempo completo","en":"Full time"},"exp":{"es":"2+ años de experiencia eléctrica reciente","en":"2+ years of recent electrical experience"},
-  "url":"https://careers-fsg.icims.com/jobs/2524/service-apprentice-electrician/job"}
+{
+"id": "vLsIxyBtBc",
+"lvl": "supervision",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Capataz eléctrico (Foreman)",
+"en": "Electrical Foreman"
+},
+"company": "GMEA Services",
+"city": "Houston, TX",
+"req": {
+"es": "Licencia TDLR de oficial; 60+ h semanales; pago semanal",
+"en": "TDLR journeyman license; 60+ hours/week; weekly pay"
+},
+"pay": {
+"es": "$40–60/h",
+"en": "$40–60/hr"
+},
+"url": "https://gmeaservices.applytojob.com/apply/vLsIxyBtBc/Electrical-Foreman"
+},
+{
+"id": "kF71J8NTFc",
+"lvl": "supervision",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Superintendente eléctrico",
+"en": "Electrical Superintendent"
+},
+"company": "GMEA Services",
+"city": "Houston, TX",
+"req": {
+"es": "7+ años comercial/industrial, 3+ en supervisión; licencia de oficial o maestro o equivalente; OSHA 30 u obtenerla",
+"en": "7+ years commercial/industrial, 3+ supervisory; journeyman/master license or equivalent; OSHA 30 or willingness to obtain"
+},
+"pay": null,
+"url": "https://gmeaservices.applytojob.com/apply/kF71J8NTFc/Electrical-Superintendent"
+},
+{
+"id": "ogRwBvMuEa",
+"lvl": "journeyman",
+"zone": "houston",
+"status": "form",
+"new": false,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Electricista journeyman (oficial)",
+"en": "Journeyman Electrician"
+},
+"company": "GMEA Services",
+"city": "Houston, TX",
+"req": {
+"es": "Licencia TDLR de oficial; candidatos locales; 60+ h semanales; sin viático de viaje",
+"en": "TDLR journeyman license; local candidates; 60+ hours/week; no travel per diem"
+},
+"pay": null,
+"url": "https://gmeaservices.applytojob.com/apply/ogRwBvMuEa/Journeyman-Electrician"
+},
+{
+"id": "tz4w9ULn9E",
+"lvl": "journeyman",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Electricista journeyman (oficial)",
+"en": "Journeyman Electrician"
+},
+"company": "GMEA Services",
+"city": "Katy, TX",
+"req": {
+"es": "Licencia TDLR de oficial; lectura de planos y conocimiento del NEC",
+"en": "TDLR journeyman license; blueprint reading and NEC knowledge"
+},
+"pay": null,
+"url": "https://gmeaservices.applytojob.com/apply/tz4w9ULn9E/Journeyman-Electrician"
+},
+{
+"id": "sbwhEoSuJQ",
+"lvl": "aprendiz",
+"zone": "houston",
+"status": "form",
+"new": false,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Apprentice Electrician"
+},
+"company": "GMEA Services",
+"city": "Katy, TX",
+"req": {
+"es": "Mínimo 2 años comercial/industrial en requisitos; candidatos locales; sin viático de viaje",
+"en": "At least 2 years commercial/industrial experience in qualifications; local candidates; no travel per diem"
+},
+"pay": null,
+"url": "https://gmeaservices.applytojob.com/apply/sbwhEoSuJQ/Apprentice-Electrician"
+},
+{
+"id": "MwvG6ziYVz",
+"lvl": "aprendiz",
+"zone": "houston",
+"status": "form",
+"new": false,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Apprentice Electrician"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "Licencia de aprendiz de Texas, B.A.T. vigente o pendiente; aprendiz inscrito o 8+ años de experiencia",
+"en": "Texas apprentice license; current or pending B.A.T.; enrolled apprentice or 8+ years of experience"
+},
+"pay": null,
+"url": "https://kenmor.applytojob.com/apply/MwvG6ziYVz/Apprentice-Electrician"
+},
+{
+"id": "BaQVocHths",
+"lvl": "supervision",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Capataz eléctrico (Foreman)",
+"en": "Electrical Foreman"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "5 años de experiencia pertinente o combinación equivalente de estudios y experiencia; tipo de licencia sin confirmar",
+"en": "5 years relevant work experience or equivalent education/experience; license type unconfirmed"
+},
+"pay": null,
+"url": "https://kenmor.applytojob.com/apply/BaQVocHths/Electrical-Foreman"
+},
+{
+"id": "RMFWPbHIhQ",
+"lvl": "supervision",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Superintendente eléctrico",
+"en": "Electrical Superintendent"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "5+ años en supervisión eléctrica; credenciales de oficial/maestro y OSHA 30 preferidas",
+"en": "5+ years in electrical supervision; journeyman/master credentials and OSHA 30 preferred"
+},
+"pay": null,
+"url": "https://kenmor.applytojob.com/apply/RMFWPbHIhQ/Electrical-Superintendent"
+},
+{
+"id": "0zHSlask7P",
+"lvl": "journeyman",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Electricista journeyman (oficial)",
+"en": "Journeyman Electrician"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "Licencia de oficial de Texas y licencia de conducir; 4 años comerciales preferidos",
+"en": "Texas journeyman and driver's licenses; 4 years commercial experience preferred"
+},
+"pay": null,
+"url": "https://kenmor.applytojob.com/apply/0zHSlask7P/Journeyman-Electrician"
+},
+{
+"id": "cT5GG0JcfW",
+"lvl": "otros",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Técnico de servicio en campo",
+"en": "Field Service Technician"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "Servicio técnico eléctrico; licencia de conducir vigente y historial limpio; licencia eléctrica por confirmar",
+"en": "Electrical field service; valid driver's license and clean record; electrical license unconfirmed"
+},
+"pay": null,
+"url": "https://kenmor.applytojob.com/apply/cT5GG0JcfW/Field-Service-Technician"
+},
+{
+"id": "ZLxCaM3jzd",
+"lvl": "otros",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Estimador eléctrico",
+"en": "Estimator (Electrical)"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "Grado pertinente y 5+ años en estimación eléctrica o gestión de construcción",
+"en": "Relevant bachelor's degree and 5+ years in electrical estimating or construction management"
+},
+"pay": null,
+"url": "https://kenmor.applytojob.com/apply/ZLxCaM3jzd/Estimator-Electrical"
+},
+{
+"id": "uttnKC8Iom",
+"lvl": "aprendiz",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Electrical Apprentice"
+},
+"company": "Hays Electrical Services",
+"city": "Houston, TX",
+"req": {
+"es": "TDLR aprendiz u oficial; OSHA 10; 2+ años de experiencia eléctrica comercial",
+"en": "TDLR apprentice or journeyman; OSHA 10; 2+ years commercial electrical experience"
+},
+"pay": {
+"es": "Aprendiz $18–37/h · Journeyman $38–48/h",
+"en": "Apprentice $18–37/hr · Journeyman $38–48/hr"
+},
+"url": "https://hayselectricalservices.applytojob.com/apply/uttnKC8Iom/Electrical-Apprentice"
+},
+{
+"id": "v4ejkeTX8R",
+"lvl": "journeyman",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Electricista journeyman (oficial)",
+"en": "Journeyman Electrician"
+},
+"company": "Hays Electrical Services",
+"city": "Houston, TX",
+"req": {
+"es": "Título de oficial; el cuerpo admite TDLR aprendiz u oficial; OSHA 10 y 2+ años comerciales",
+"en": "Journeyman title; body lists TDLR apprentice or journeyman; OSHA 10 and 2+ years commercial"
+},
+"pay": {
+"es": "$38–48/h (banda de journeyman)",
+"en": "$38–48/hr (journeyman band)"
+},
+"url": "https://hayselectricalservices.applytojob.com/apply/v4ejkeTX8R/Journeyman-Electrician"
+},
+{
+"id": "oEsGNGA6ZW",
+"lvl": "aprendiz",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Electrician Apprentice"
+},
+"company": "Lane Valente Industries",
+"city": "Houston, TX",
+"req": {
+"es": "Certificación estatal aplicable; licencia de conducir, transporte y herramientas básicas",
+"en": "Applicable state certification; driver's license, transportation and basic tools"
+},
+"pay": null,
+"url": "https://lanevalenteindustries.applytojob.com/apply/oEsGNGA6ZW/Electrician-Apprentice"
+},
+{
+"id": "yPTEpNowen",
+"lvl": "otros",
+"zone": "houston",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Estimador eléctrico (nivel inicial)",
+"en": "Entry Level Estimator - Electrical"
+},
+"company": "Lane Valente Industries",
+"city": "Houston, TX",
+"req": {
+"es": "Experiencia y conocimientos eléctricos; no exige experiencia previa en estimación",
+"en": "Electrical knowledge and field experience; prior estimating experience not required"
+},
+"pay": null,
+"url": "https://lanevalenteindustries.applytojob.com/apply/yPTEpNowen/Entry-Level-Estimator-Electrical"
+},
+{
+"id": "4506660009",
+"lvl": "aprendiz",
+"zone": "austin",
+"status": "ok",
+"new": false,
+"verified": "2026-11-27",
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Apprentice Electrician"
+},
+"company": "DP Electric",
+"city": "Greater Austin Metro, TX",
+"req": {
+"es": "TDLR aprendiz activo; diploma o GED; sin per diem ni pago de viaje",
+"en": "Active TDLR apprentice license; diploma or GED; no per diem or travel pay"
+},
+"pay": null,
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4506660009"
+},
+{
+"id": "4509760009",
+"lvl": "journeyman",
+"zone": "austin",
+"status": "form",
+"new": false,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Electricista journeyman (oficial)",
+"en": "Journeyman Electrician"
+},
+"company": "DP Electric",
+"city": "Greater Austin Metro, TX",
+"req": {
+"es": "Licencia TDLR de oficial activa; licencia de conducir y transporte",
+"en": "Active TDLR journeyman license; driver's license and transportation"
+},
+"pay": null,
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4509760009"
+},
+{
+"id": "4444152009",
+"lvl": "supervision",
+"zone": "austin",
+"status": "form",
+"new": false,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Capataz eléctrico (Foreman)",
+"en": "Electrical Foreman"
+},
+"company": "DP Electric",
+"city": "Greater Austin Metro, TX",
+"req": {
+"es": "Licencia TDLR de oficial o superior; licencia de conducir y transporte",
+"en": "TDLR journeyman or higher; driver's license and transportation"
+},
+"pay": null,
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4444152009"
+},
+{
+"id": "4472597009",
+"lvl": "supervision",
+"zone": "dfw",
+"status": "form",
+"new": false,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Capataz eléctrico (Foreman)",
+"en": "Electrical Foreman"
+},
+"company": "DP Electric",
+"city": "Dallas–Fort Worth, TX",
+"req": {
+"es": "Licencia TDLR de oficial o superior; licencia de conducir y transporte",
+"en": "TDLR journeyman or higher; driver's license and transportation"
+},
+"pay": null,
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4472597009"
+},
+{
+"id": "awQ3bt5aT5",
+"lvl": "aprendiz",
+"zone": "dfw",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Electrical Apprentice"
+},
+"company": "Hays Electrical Services",
+"city": "Dallas, TX",
+"req": {
+"es": "TDLR aprendiz u oficial; OSHA 10; 2+ años comerciales",
+"en": "TDLR apprentice or journeyman; OSHA 10; 2+ years commercial"
+},
+"pay": {
+"es": "Aprendiz $18–37/h · Journeyman $38–48/h",
+"en": "Apprentice $18–37/hr · Journeyman $38–48/hr"
+},
+"url": "https://hayselectricalservices.applytojob.com/apply/awQ3bt5aT5/Electrical-Apprentice"
+},
+{
+"id": "asJSYiD3lG",
+"lvl": "aprendiz",
+"zone": "austin",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Electrical Apprentice"
+},
+"company": "Hays Electrical Services",
+"city": "Austin, TX",
+"req": {
+"es": "TDLR aprendiz u oficial; OSHA 10; 2+ años comerciales",
+"en": "TDLR apprentice or journeyman; OSHA 10; 2+ years commercial"
+},
+"pay": {
+"es": "Aprendiz $18–37/h · Journeyman $38–48/h",
+"en": "Apprentice $18–37/hr · Journeyman $38–48/hr"
+},
+"url": "https://hayselectricalservices.applytojob.com/apply/asJSYiD3lG/Electrical-Apprentice"
+},
+{
+"id": "YcAmcAmYSq",
+"lvl": "aprendiz",
+"zone": "sa",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Electrical Apprentice"
+},
+"company": "Hays Electrical Services",
+"city": "San Antonio, TX",
+"req": {
+"es": "TDLR aprendiz u oficial; OSHA 10; 2+ años comerciales",
+"en": "TDLR apprentice or journeyman; OSHA 10; 2+ years commercial"
+},
+"pay": {
+"es": "Aprendiz $18–37/h · Journeyman $38–48/h",
+"en": "Apprentice $18–37/hr · Journeyman $38–48/hr"
+},
+"url": "https://hayselectricalservices.applytojob.com/apply/YcAmcAmYSq/Electrical-Apprentice"
+},
+{
+"id": "FsDgFjQmgy",
+"lvl": "aprendiz",
+"zone": "austin",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz de prefabricación",
+"en": "Electrical Apprentice Prefab"
+},
+"company": "Hays Electrical Services",
+"city": "San Marcos, TX",
+"req": {
+"es": "TDLR aprendiz y OSHA 10; 6 meses de prefabricación preferidos",
+"en": "TDLR apprentice and OSHA 10; 6 months prefab experience preferred"
+},
+"pay": {
+"es": "$18–21 (unidad por confirmar)",
+"en": "$18–21 (unit to be confirmed)"
+},
+"url": "https://hayselectricalservices.applytojob.com/apply/FsDgFjQmgy/Electrical-Apprentice-Prefab"
+},
+{
+"id": "MUVKFm3WPN",
+"lvl": "journeyman",
+"zone": "dfw",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Electricista journeyman (oficial)",
+"en": "Journeyman Electrician"
+},
+"company": "GMEA Services",
+"city": "Dallas, TX",
+"req": {
+"es": "Licencia TDLR de oficial; lectura de planos y NEC",
+"en": "TDLR journeyman license; blueprint reading and NEC"
+},
+"pay": null,
+"url": "https://gmeaservices.applytojob.com/apply/MUVKFm3WPN/Journeyman-Electrician"
+},
+{
+"id": "details",
+"lvl": "aprendiz",
+"zone": "dfw",
+"status": "form",
+"new": true,
+"verified": null,
+"checked": "2026-12-03",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Electrician Apprentice"
+},
+"company": "Lane Valente Industries",
+"city": "Dallas, TX",
+"req": {
+"es": "Certificación estatal aplicable; licencia de conducir, transporte y herramientas básicas",
+"en": "Applicable state certification; driver's license, transportation and basic tools"
+},
+"pay": null,
+"url": "https://lanevalenteindustries.applytojob.com/apply/jobs/details/uGCdw9CCNW"
+}
 ];
 var T = {
- es:{sub:"Oportunidades",eyebrow:"Fly Electric Academy · Oportunidades",h1:"Trabajo en el oficio eléctrico, <em>revisado y en español</em>",lead:"Vacantes de electricista en Houston y Texas. Te decimos qué puesto es, qué licencia de TDLR piden y dónde aplicar: siempre en la fuente oficial del empleador.",sTotal:"vacantes en la lista",sOk:"verificadas",sPend:"por confirmar",notice:"<b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.",fAll:"Todos",fApr:"Aprendiz",fSup:"Foreman / Master",fZall:"Todo Texas",fZhou:"Área de Houston",fOk:"✔ Solo verificadas",howH:"Antes de aplicar",how1:"Abre la vacante en la fuente oficial y confirma que sigue abierta.",how2:"Revisa qué licencia de TDLR piden. Para empezar, la licencia de aprendiz se saca en línea, sin examen.",how3:"Pregunta lo que falte: salario, horario, horas extra y per diem.",how4:"Aplica directo con el empleador. Nadie te debe cobrar por aplicar.",startH:"¿Apenas empiezas?",startP:"Mira en 2 minutos cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.",startB:"Ver los videos en Academy",legal:"Información recopilada de publicaciones públicas de los empleadores. «Verificada» significa que una persona de Fly Electric Academy revisó la vacante en la fuente oficial en la fecha indicada; puede cerrarse en cualquier momento. «Por confirmar» significa que la encontramos pero aún no la revisamos. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.",
-  ok:"Verificada",pend:"Por confirmar",lv:{aprendiz:"Aprendiz",journeyman:"Journeyman",supervision:"Supervisión"},lic:"Licencia",pay:"Pago",sch:"Jornada",exp:"Experiencia",na:"Por confirmar con el empleador",nopay:"No publicado",ver:"Verificada el",chk:"Revisada en la fuente el",apply:"Ver y aplicar en la fuente oficial ↗",empty:"No hay vacantes con estos filtros por ahora.",upd:"Actualizado el"},
- en:{sub:"Opportunities",eyebrow:"Fly Electric Academy · Opportunities",h1:"Electrical trade jobs, <em>reviewed and in Spanish</em>",lead:"Electrician openings in Houston and Texas. We tell you what the job is, which TDLR license it requires and where to apply: always at the employer's official source.",sTotal:"openings listed",sOk:"verified",sPend:"pending confirmation",notice:"<b>Fly charges nothing, is not a staffing agency and does not hire for these companies.</b> We only gather public postings. Before applying, confirm with the employer that the job is still open and its terms. Never pay for a job.",fAll:"All",fApr:"Apprentice",fSup:"Foreman / Master",fZall:"All Texas",fZhou:"Houston area",fOk:"✔ Verified only",howH:"Before you apply",how1:"Open the posting at the official source and confirm it is still open.",how2:"Check which TDLR license is required. To start, the apprentice license is online, with no exam.",how3:"Ask what's missing: pay, schedule, overtime and per diem.",how4:"Apply directly with the employer. No one should charge you to apply.",startH:"Just starting out?",startP:"Watch, in 2 minutes, how to get an electrician job in Texas step by step, and what electricians earn according to government data.",startB:"Watch the videos on Academy",legal:"Information gathered from employers' public postings. “Verified” means a person from Fly Electric Academy reviewed the posting at the official source on the date shown; it may close at any time. “Pending confirmation” means we found it but have not reviewed it yet. Fly Electric Solutions LLC is not affiliated with these companies. Work authorization is required to work formally in the U.S.",
-  ok:"Verified",pend:"Pending",lv:{aprendiz:"Apprentice",journeyman:"Journeyman",supervision:"Supervision"},lic:"License",pay:"Pay",sch:"Schedule",exp:"Experience",na:"To be confirmed with the employer",nopay:"Not published",ver:"Verified on",chk:"Checked at source on",apply:"View and apply at the official source ↗",empty:"No openings match these filters right now.",upd:"Updated"}
+ es:{sub:"Oportunidades",eyebrow:"Fly Electric Academy · Oportunidades",h1:"Trabajo en el oficio eléctrico, <em>revisado y en español</em>",lead:"Vacantes de electricista en Houston y Texas. Te decimos qué puesto es, qué licencia de TDLR piden y dónde aplicar: siempre en la fuente oficial del empleador.",sTotal:"vacantes en la lista",sOk:"verificadas por una persona",sPend:"con formulario oficial activo",notice:"<b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.",fAll:"Todos",fApr:"Aprendiz",fSup:"Foreman / Superintendente",fOtr:"Otros puestos",fZall:"Todo Texas",fZhou:"Área de Houston",fOk:"✔ Solo verificadas",howH:"Antes de aplicar",how1:"Abre la vacante en la fuente oficial y confirma que sigue abierta.",how2:"Revisa qué licencia de TDLR piden. Para empezar, la licencia de aprendiz se saca en línea, sin examen.",how3:"Pregunta lo que falte: salario, horario, horas extra y per diem.",how4:"Aplica directo con el empleador. Nadie te debe cobrar por aplicar.",startH:"¿Apenas empiezas?",startP:"Mira en 2 minutos cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.",startB:"Ver los videos en Academy",legal:"Información recopilada de publicaciones públicas de los empleadores. «Verificada» significa que una persona de Fly Electric Academy revisó la vacante en la fuente oficial en la fecha indicada. «Formulario activo» significa que en esa fecha el formulario oficial de aplicación del empleador estaba visible; una persona todavía no la revisa. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.",
+  ok:"Verificada",pend:"Formulario activo",nw:"NUEVA",lv:{aprendiz:"Aprendiz",journeyman:"Journeyman",supervision:"Supervisión",otros:"Otros puestos"},req:"Requisitos",pay:"Pago publicado",na:"Por confirmar con el empleador",nopay:"No publicado",ver:"Verificada por una persona el",chk:"Formulario oficial visto el",apply:"Ver y aplicar en la fuente oficial ↗",empty:"No hay vacantes con estos filtros por ahora.",upd:"Actualizado el"},
+ en:{sub:"Opportunities",eyebrow:"Fly Electric Academy · Opportunities",h1:"Electrical trade jobs, <em>reviewed and in Spanish</em>",lead:"Electrician openings in Houston and Texas. We tell you what the job is, which TDLR license it requires and where to apply: always at the employer's official source.",sTotal:"openings listed",sOk:"verified by a person",sPend:"with an active official form",notice:"<b>Fly charges nothing, is not a staffing agency and does not hire for these companies.</b> We only gather public postings. Before applying, confirm with the employer that the job is still open and its terms. Never pay for a job.",fAll:"All",fApr:"Apprentice",fSup:"Foreman / Superintendent",fOtr:"Other roles",fZall:"All Texas",fZhou:"Houston area",fOk:"✔ Verified only",howH:"Before you apply",how1:"Open the posting at the official source and confirm it is still open.",how2:"Check which TDLR license is required. To start, the apprentice license is online, with no exam.",how3:"Ask what's missing: pay, schedule, overtime and per diem.",how4:"Apply directly with the employer. No one should charge you to apply.",startH:"Just starting out?",startP:"Watch, in 2 minutes, how to get an electrician job in Texas step by step, and what electricians earn according to government data.",startB:"Watch the videos on Academy",legal:"Information gathered from employers' public postings. “Verified” means a person from Fly Electric Academy reviewed the posting at the official source on the date shown. “Active form” means the employer's official application form was visible on that date; a person has not reviewed it yet. Any opening may close at any time. Fly Electric Solutions LLC is not affiliated with these companies. Work authorization is required to work formally in the U.S.",
+  ok:"Verified",pend:"Active form",nw:"NEW",lv:{aprendiz:"Apprentice",journeyman:"Journeyman",supervision:"Supervision",otros:"Other roles"},req:"Requirements",pay:"Published pay",na:"To be confirmed with the employer",nopay:"Not published",ver:"Verified by a person on",chk:"Official form seen on",apply:"View and apply at the official source ↗",empty:"No openings match these filters right now.",upd:"Updated"}
 };
 var L="es",F={lvl:"all",zone:"all",ok:false};
 try{var s=localStorage.getItem("fly-lang");if(s==="en"||s==="es")L=s;}catch(e){}
@@ -217,8 +744,8 @@ function render(){
   document.getElementById("sTotal").textContent=JOBS.length;document.getElementById("sOk").textContent=okN;document.getElementById("sPend").textContent=JOBS.length-okN;
   var list=JOBS.filter(function(j){return (F.lvl==="all"||j.lvl===F.lvl)&&(F.zone==="all"||j.zone===F.zone)&&(!F.ok||j.status==="ok")})
     .sort(function(a,b){return (a.status==="ok"?0:1)-(b.status==="ok"?0:1)});
-  var h=list.map(function(j){var ok=j.status==="ok";return '<article class="job'+(ok?' ok':'')+'"><div class="job-top"><div><div class="lvl">'+t.lv[j.lvl]+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+(ok?'ok">✔ '+t.ok:'pend">'+t.pend)+'</span></div>'+
-    '<dl class="facts">'+row(t.lic,j.license&&j.license[L],t.na)+row(t.pay,j.pay,t.nopay)+row(t.sch,j.schedule&&j.schedule[L],t.na)+row(t.exp,j.exp&&j.exp[L],t.na)+'</dl>'+
+  var h=list.map(function(j){var ok=j.status==="ok";return '<article class="job'+(ok?' ok':'')+'"><div class="job-top"><div><div class="lvl">'+t.lv[j.lvl]+(j.new?'<span class="new">'+t.nw+'</span>':'')+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+(ok?'ok">✔ '+t.ok:'pend">'+t.pend)+'</span></div>'+
+    '<dl class="facts">'+row(t.req,j.req&&j.req[L],t.na)+row(t.pay,j.pay&&j.pay[L],t.nopay)+'</dl>'+
     '<div class="meta">'+(ok?t.ver+' '+fmtDate(j.verified)+' · ':'')+t.chk+' '+fmtDate(j.checked)+'</div>'+
     '<a class="btn '+(ok?'btn-yellow':'btn-ghost')+'" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">'+t.apply+'</a></article>'}).join("");
   document.getElementById("list").innerHTML=h||'<div class="empty">'+t.empty+'</div>';
