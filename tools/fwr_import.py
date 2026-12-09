@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Actualiza /oportunidades desde el paquete aprobado de Fly Workforce Radar.
 
-Uso:  python3 tools/fwr_import.py RUTA_AL_PAQUETE(.zip o carpeta) [--fecha AAAA-MM-DD]
+Uso:  python3 tools/fwr_import.py RUTA_AL_PAQUETE(.zip o carpeta) [--fecha AAAA-MM-DD] [--detalle FLY-VACANTES-PUBLICAS-ES-EN-DEFINITIVO.csv]
+
+--detalle (opcional): CSV detallado del Radar (columnas eid, lic_*, cert, hours, ot_*, pd_*, lod_*, travel_*).
+Completa licencia y condiciones (horas extra, per diem, alojamiento, viajes) de las vacantes que coincidan por ID.
 
 El paquete trae un CSV (FLY-OPORTUNIDADES-WEB-*.csv) y los PDF corporativos.
 El script:
@@ -98,7 +101,18 @@ def main():
         m = re.search(r"(\d{4}-\d{2}-\d{2})", " ".join(files)); fecha = m.group(1) if m else datetime.date.today().isoformat()
     html = open(HTML, encoding="utf-8").read()
     m = re.search(r"/\*OPP_DATA\*/(\[.*?\n\]);", html, re.S)
-    old = {j["id"]: j for j in json.loads(m.group(1))}
+    # "Nueva" = no estaba en la versión publicada (rama main); si no hay git, se compara con el archivo actual.
+    import subprocess
+    try:
+        pub_html = subprocess.run(["git", "-C", ROOT, "show", "origin/main:oportunidades.html"], capture_output=True, text=True, check=True).stdout
+        old = {j["id"]: j for j in json.loads(re.search(r"/\*OPP_DATA\*/(\[.*?\n\]);", pub_html, re.S).group(1))}
+    except Exception:
+        old = {j["id"]: j for j in json.loads(m.group(1))}
+    det = {}
+    if "--detalle" in sys.argv:
+        det = {r["eid"].strip(): r for r in csv.DictReader(open(sys.argv[sys.argv.index("--detalle") + 1], encoding="utf-8-sig"))}
+    NP = ("no publicado", "not published", "")
+    def pub(v): return v and v.strip().lower() not in NP and not v.strip().lower().startswith("no publicado")
     seen_url, seen_id, jobs, dups = set(), set(), [], []
     for r in rows:
         rid, url = r["requisition_id"].strip(), r["application_url"].strip()
@@ -121,6 +135,15 @@ def main():
             "posted": r["published_date"].strip() or None,
             "url": url,
         }
+        d = det.get(rid)
+        if d:
+            if pub(d.get("lic_es")): j["lic"] = {"es": d["lic_es"].strip(), "en": d["lic_en"].strip()}
+            if not j["cond"]:
+                es, en = [], []
+                for k, le, ln in (("hours", "Horas por semana", "Hours per week"), ("ot", "Horas extra", "Overtime"), ("pd", "Per diem", "Per diem"), ("lod", "Alojamiento", "Lodging"), ("travel", "Viajes", "Travel")):
+                    ve = d.get(k + "_es", d.get(k, "")); vn = d.get(k + "_en", d.get(k, ""))
+                    if pub(ve): es.append(f"{le}: {ve.strip()}"); en.append(f"{ln}: {vn.strip()}")
+                if es: j["cond"] = {"es": " · ".join(es), "en": " · ".join(en)}
         jobs.append(j)
     order = {"houston": 0, "dfw": 1, "austin": 2, "amarillo": 3, "otras": 4, "fuera": 5}
     jobs.sort(key=lambda j: (order[j["zone"]], j["company"]))
@@ -142,6 +165,7 @@ def main():
     html = re.sub(r"var REPORTS = /\*REP_DATA\*/\[.*?\];", "var REPORTS = /*REP_DATA*/" + json.dumps([{k: v for k, v in r.items() if k != "redacted"} for r in reps], ensure_ascii=False) + ";", html, flags=re.S)
     open(HTML, "w", encoding="utf-8").write(html)
     C = collections.Counter
+    if det: print("Detalle aplicado a", sum(1 for j in jobs if j["id"] in det), "vacantes")
     print(f"Vacantes publicadas: {len(jobs)} (nuevas {sum(j['new'] for j in jobs)}, retiradas {len(retired)}, duplicados quitados {len(dups)})")
     print("Retiradas:", [f"{o['company']} · {o['title']['es']} · {o['id']}" for o in retired])
     for f in ("grp", "role", "zone", "sector", "status"): print(f, dict(C(j[f] for j in jobs)))

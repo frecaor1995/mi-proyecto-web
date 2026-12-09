@@ -5,7 +5,7 @@
    - los 6 PDF corporativos (Data Centers campo ES/EN, Data Centers profesionales ES/EN, general ES/EN).
 2. En una rama nueva:
    ```
-   python3 tools/fwr_import.py RUTA/AL/PAQUETE.zip --fecha AAAA-MM-DD
+   python3 tools/fwr_import.py RUTA/AL/PAQUETE.zip --fecha AAAA-MM-DD [--detalle FLY-VACANTES-PUBLICAS-ES-EN-DEFINITIVO.csv]
    ```
    El script:
    - quita duplicados por enlace e ID;
