@@ -85,6 +85,10 @@ main{padding:28px 0 64px}
 .btn-yellow:hover{transform:translateY(-1px)}
 .btn-ghost{border:1px solid rgba(255,255,255,.2);color:#fff}
 .job .btn{margin-top:auto}
+.search{display:flex;gap:10px;margin-bottom:18px}.search input{flex:1;min-width:0;background:var(--card);border:1px solid rgba(255,255,255,.16);border-radius:100px;padding:12px 18px;color:#fff;font:inherit;font-size:15px}.search input::placeholder{color:var(--faint)}.count{font-size:13px;color:var(--muted);margin:-6px 0 14px}
+.actions{display:flex;gap:10px;margin-top:auto}.actions .btn{flex:1;margin-top:0}.share{flex-shrink:0;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center}.share:hover{border-color:var(--yellow)}.share svg{width:18px;height:18px}
+.sec{display:inline-block;margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:100px;border:1px solid rgba(255,255,255,.22);color:#dbe3ec;vertical-align:2px;text-transform:none}
+.job.hl{box-shadow:0 0 0 2px var(--yellow)}
 .empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:20px}
 .how{margin-top:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
 @media(max-width:820px){.how{grid-template-columns:1fr}}
@@ -96,6 +100,7 @@ main{padding:28px 0 64px}
 footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--faint)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
+footer .wrap>div:first-child{display:flex;flex-wrap:wrap;row-gap:6px}
 </style>
 <!-- Metricool web analytics -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"7c1d14be61f7fe7cd5a095da7bdcf49c"})});</script>
@@ -109,6 +114,7 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
     </a>
     <nav class="top-links">
       <a href="/academy" class="hide-sm">Academy</a>
+      <a href="/empresas" class="hide-sm" data-i="navEmp">Empresas</a>
       <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     </nav>
   </div>
@@ -142,6 +148,8 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
     <button class="f" data-f="zone" data-v="austin" aria-pressed="false">Austin</button>
     <button class="f" data-f="zone" data-v="amarillo" aria-pressed="false">Amarillo</button>
     <button class="f" data-f="zone" data-v="otras" aria-pressed="false" data-i="fZotr">Otras ciudades</button>
+    <span class="sep" id="secSep"></span>
+    <span id="secBox" style="display:contents"></span>
     <span class="sep"></span>
     <button class="f tog" id="onlyOk" aria-pressed="false" data-i="fOk">✔ Solo verificadas</button>
   </div>
@@ -149,6 +157,8 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
 
 <main>
   <div class="wrap">
+    <div class="search"><input id="q" type="search" autocomplete="off" aria-label="Buscar"></div>
+    <p class="count" id="count" aria-live="polite"></p>
     <div class="list" id="list"></div>
     <div class="how">
       <div class="box">
@@ -172,7 +182,7 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <div><a href="/">Inicio</a><a href="/academy">Academy</a><a href="mailto:info@flyelectricsolution.com">info@flyelectricsolution.com</a></div>
+    <div><a href="/">Inicio</a><a href="/academy">Academy</a><a href="/empresas" data-i="navEmp">Empresas</a><a href="mailto:info@flyelectricsolution.com">info@flyelectricsolution.com</a></div>
     <div>© 2026 Fly Electric Solutions LLC · Houston TX · TECL 42011</div>
   </div>
 </footer>
@@ -203,7 +213,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$40–60/h",
 "en": "$40–60/hr"
 },
-"url": "https://gmeaservices.applytojob.com/apply/vLsIxyBtBc/Electrical-Foreman"
+"url": "https://gmeaservices.applytojob.com/apply/vLsIxyBtBc/Electrical-Foreman",
+"sector": "comercial"
 },
 {
 "id": "kF71J8NTFc",
@@ -224,7 +235,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "7+ years commercial/industrial electrical, 3+ supervisory; journeyman or master license (or equivalent); OSHA 30 or willingness to obtain; driver's license; possible evenings or weekends"
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/kF71J8NTFc/Electrical-Superintendent"
+"url": "https://gmeaservices.applytojob.com/apply/kF71J8NTFc/Electrical-Superintendent",
+"sector": "comercial"
 },
 {
 "id": "ogRwBvMuEa",
@@ -245,7 +257,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR journeyman license; local candidates; 60+ hours/week; no travel per diem"
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/ogRwBvMuEa/Journeyman-Electrician"
+"url": "https://gmeaservices.applytojob.com/apply/ogRwBvMuEa/Journeyman-Electrician",
+"sector": "comercial"
 },
 {
 "id": "tz4w9ULn9E",
@@ -266,7 +279,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR journeyman license; blueprint reading and NEC; 60+ hours/week; weekly pay"
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/tz4w9ULn9E/Journeyman-Electrician"
+"url": "https://gmeaservices.applytojob.com/apply/tz4w9ULn9E/Journeyman-Electrician",
+"sector": "comercial"
 },
 {
 "id": "MwvG6ziYVz",
@@ -287,7 +301,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "Texas apprentice license; current or pending B.A.T. certification (levels 1–8); driver's license; enrolled apprentice or 8+ years of field experience"
 },
 "pay": null,
-"url": "https://kenmor.applytojob.com/apply/MwvG6ziYVz/Apprentice-Electrician"
+"url": "https://kenmor.applytojob.com/apply/MwvG6ziYVz/Apprentice-Electrician",
+"sector": "comercial"
 },
 {
 "id": "BaQVocHths",
@@ -308,7 +323,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "5 years relevant experience or equivalent education/experience; must be able to travel and work extended periods away from the area"
 },
 "pay": null,
-"url": "https://kenmor.applytojob.com/apply/BaQVocHths/Electrical-Foreman"
+"url": "https://kenmor.applytojob.com/apply/BaQVocHths/Electrical-Foreman",
+"sector": "comercial"
 },
 {
 "id": "RMFWPbHIhQ",
@@ -329,7 +345,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "5+ years in electrical supervision; diploma or equivalent; preferred: journeyman or master license and OSHA 30"
 },
 "pay": null,
-"url": "https://kenmor.applytojob.com/apply/RMFWPbHIhQ/Electrical-Superintendent"
+"url": "https://kenmor.applytojob.com/apply/RMFWPbHIhQ/Electrical-Superintendent",
+"sector": "comercial"
 },
 {
 "id": "0zHSlask7P",
@@ -350,7 +367,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "Texas journeyman and driver's licenses; 4 years commercial experience preferred"
 },
 "pay": null,
-"url": "https://kenmor.applytojob.com/apply/0zHSlask7P/Journeyman-Electrician"
+"url": "https://kenmor.applytojob.com/apply/0zHSlask7P/Journeyman-Electrician",
+"sector": "comercial"
 },
 {
 "id": "ZLxCaM3jzd",
@@ -371,7 +389,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "Relevant bachelor's degree and 5+ years in electrical estimating or construction management"
 },
 "pay": null,
-"url": "https://kenmor.applytojob.com/apply/ZLxCaM3jzd/Estimator-Electrical"
+"url": "https://kenmor.applytojob.com/apply/ZLxCaM3jzd/Estimator-Electrical",
+"sector": "comercial"
 },
 {
 "id": "oEsGNGA6ZW",
@@ -392,7 +411,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "Applicable state certification; driver's license, transportation and basic tools"
 },
 "pay": null,
-"url": "https://lanevalenteindustries.applytojob.com/apply/oEsGNGA6ZW/Electrician-Apprentice"
+"url": "https://lanevalenteindustries.applytojob.com/apply/oEsGNGA6ZW/Electrician-Apprentice",
+"sector": "comercial"
 },
 {
 "id": "5489066008",
@@ -416,7 +436,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$30–42/h",
 "en": "$30–42/hr"
 },
-"url": "https://job-boards.greenhouse.io/pearceservices/jobs/5489066008"
+"url": "https://job-boards.greenhouse.io/pearceservices/jobs/5489066008",
+"sector": "solar"
 },
 {
 "id": "2026-1750",
@@ -437,7 +458,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "At least 4 years of electrical experience; active apprentice license; OSHA 10 minimum"
 },
 "pay": null,
-"url": "https://careers-posillicoinc.icims.com/jobs/1750/electrical-apprentice---helper/job?apply=yes&mode=apply"
+"url": "https://careers-posillicoinc.icims.com/jobs/1750/electrical-apprentice---helper/job?apply=yes&mode=apply",
+"sector": "industrial"
 },
 {
 "id": "uttnKC8Iom",
@@ -461,7 +483,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$18–37/h (banda de aprendiz)",
 "en": "$18–37/hr (apprentice band)"
 },
-"url": "https://hayselectricalservices.applytojob.com/apply/uttnKC8Iom/Electrical-Apprentice"
+"url": "https://hayselectricalservices.applytojob.com/apply/uttnKC8Iom/Electrical-Apprentice",
+"sector": "comercial"
 },
 {
 "id": "PCtW2ohm0E",
@@ -485,7 +508,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$21–23/h",
 "en": "$21–23/hr"
 },
-"url": "https://powerplus.applytojob.com/apply/PCtW2ohm0E/Entry-Level-Electrical-Worker"
+"url": "https://powerplus.applytojob.com/apply/PCtW2ohm0E/Entry-Level-Electrical-Worker",
+"sector": "industrial"
 },
 {
 "id": "sbwhEoSuJQ",
@@ -506,7 +530,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "At least 2 years commercial or industrial; local candidates; no per diem"
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/sbwhEoSuJQ/Apprentice-Electrician"
+"url": "https://gmeaservices.applytojob.com/apply/sbwhEoSuJQ/Apprentice-Electrician",
+"sector": "comercial"
 },
 {
 "id": "4472597009",
@@ -527,7 +552,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR journeyman or higher (master preferred); 8 years commercial with leadership; OSHA 30; diploma or GED; driver's license; no per diem"
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4472597009"
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4472597009",
+"sector": "comercial"
 },
 {
 "id": "MUVKFm3WPN",
@@ -548,7 +574,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR journeyman license; blueprint reading and NEC"
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/MUVKFm3WPN/Journeyman-Electrician"
+"url": "https://gmeaservices.applytojob.com/apply/MUVKFm3WPN/Journeyman-Electrician",
+"sector": "comercial"
 },
 {
 "id": "4726473006",
@@ -569,7 +596,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "5 years of commissioning, 2–3 in data centers; journeyman license or NETA preferred; 50–75% travel"
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/decimainternational/jobs/4726473006"
+"url": "https://job-boards.greenhouse.io/decimainternational/jobs/4726473006",
+"sector": "dc"
 },
 {
 "id": "389",
@@ -590,7 +618,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR apprentice license; no minimum experience (experienced apprentices preferred); diploma or GED preferred"
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=389"
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=389",
+"sector": "comercial"
 },
 {
 "id": "471",
@@ -611,7 +640,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR apprentice license; at least 1 year at E2 classification; diploma or GED preferred"
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=471"
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=471",
+"sector": "comercial"
 },
 {
 "id": "4506660009",
@@ -632,7 +662,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "Active TDLR apprentice license; diploma or GED; driver's license and transportation; no per diem or travel pay"
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4506660009"
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4506660009",
+"sector": "comercial"
 },
 {
 "id": "4509760009",
@@ -653,7 +684,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "Active TDLR journeyman license; diploma or GED; 4 years commercial; driver's license and transportation; no per diem"
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4509760009"
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4509760009",
+"sector": "comercial"
 },
 {
 "id": "4444152009",
@@ -674,7 +706,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR journeyman or higher (master preferred); 8 years commercial with leadership; OSHA 30; diploma or GED; driver's license; no per diem"
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4444152009"
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4444152009",
+"sector": "comercial"
 },
 {
 "id": "FsDgFjQmgy",
@@ -698,7 +731,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$18–21 (unidad por confirmar)",
 "en": "$18–21 (unit to be confirmed)"
 },
-"url": "https://hayselectricalservices.applytojob.com/apply/FsDgFjQmgy/Electrical-Apprentice-Prefab"
+"url": "https://hayselectricalservices.applytojob.com/apply/FsDgFjQmgy/Electrical-Apprentice-Prefab",
+"sector": "comercial"
 },
 {
 "id": "8910020002",
@@ -719,7 +753,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "3+ years as a licensed electrician in industrial or manufacturing settings; journeyman or master license"
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/spacex/jobs/8910020002"
+"url": "https://job-boards.greenhouse.io/spacex/jobs/8910020002",
+"sector": "industrial"
 },
 {
 "id": "asJSYiD3lG",
@@ -743,7 +778,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$18–37/h (banda de aprendiz)",
 "en": "$18–37/hr (apprentice band)"
 },
-"url": "https://hayselectricalservices.applytojob.com/apply/asJSYiD3lG/Electrical-Apprentice"
+"url": "https://hayselectricalservices.applytojob.com/apply/asJSYiD3lG/Electrical-Apprentice",
+"sector": "comercial"
 },
 {
 "id": "472",
@@ -764,7 +800,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR apprentice license; at least 1 year at E2 classification; diploma or GED preferred"
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=472"
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=472",
+"sector": "comercial"
 },
 {
 "id": "xYahClfLBy",
@@ -788,7 +825,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$40–60/h",
 "en": "$40–60/hr"
 },
-"url": "https://gmeaservices.applytojob.com/apply/xYahClfLBy/Electrical-Foreman"
+"url": "https://gmeaservices.applytojob.com/apply/xYahClfLBy/Electrical-Foreman",
+"sector": "comercial"
 },
 {
 "id": "RcrNWIolw5",
@@ -812,7 +850,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$18–27/h",
 "en": "$18–27/hr"
 },
-"url": "https://gmeaservices.applytojob.com/apply/RcrNWIolw5/Apprentice-Electrician"
+"url": "https://gmeaservices.applytojob.com/apply/RcrNWIolw5/Apprentice-Electrician",
+"sector": "comercial"
 },
 {
 "id": "390",
@@ -833,7 +872,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR apprentice license; at least 1 year at E2 classification; diploma or GED preferred"
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=390"
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=390",
+"sector": "comercial"
 },
 {
 "id": "51545",
@@ -854,7 +894,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "Valid apprentice license; reliable transportation; available nights, weekends and holidays; OSHA 10 preferred"
 },
 "pay": null,
-"url": "https://careers-emcorgroup.icims.com/jobs/51545/rabalais-constructors%2C-llc/job?apply=yes&mode=apply"
+"url": "https://careers-emcorgroup.icims.com/jobs/51545/rabalais-constructors%2C-llc/job?apply=yes&mode=apply",
+"sector": "comercial"
 },
 {
 "id": "6251462004",
@@ -878,7 +919,8 @@ var JOBS = /*OPP_DATA*/[
 "es": "$25–45/h",
 "en": "$25–45/hr"
 },
-"url": "https://job-boards.greenhouse.io/origisenergytechs/jobs/6251462004"
+"url": "https://job-boards.greenhouse.io/origisenergytechs/jobs/6251462004",
+"sector": "solar"
 },
 {
 "id": "612",
@@ -899,7 +941,8 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR apprentice license; 3 years of experience; diploma or GED preferred"
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=612"
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=612",
+"sector": "comercial"
 },
 {
 "id": "620",
@@ -920,16 +963,19 @@ var JOBS = /*OPP_DATA*/[
 "en": "TDLR apprentice license; 3 years of commercial or mission-critical work (E2–E5 by assessment); OSHA 10/30 and data centers preferred"
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=620"
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=620",
+"sector": "dc"
 }
 ];
 var T = {
- es:{sub:"Oportunidades",eyebrow:"Fly Electric Oportunidades",h1:"Trabajo en el oficio eléctrico, <em>revisado y en español</em>",lead:"Vacantes de electricista en Houston y Texas. Te decimos qué puesto es, qué licencia de TDLR piden y dónde aplicar: siempre en la fuente oficial del empleador.",sTotal:"vacantes en la lista",sOk:"verificadas por una persona",sPend:"con formulario oficial activo",notice:"<b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.",fAll:"Todos",fApr:"Aprendiz",fSup:"Foreman / Superintendente",fOtr:"Otros puestos",fZall:"Todo Texas",fZhou:"Área de Houston",fZotr:"Otras ciudades",fOk:"✔ Solo verificadas",howH:"Antes de aplicar",how1:"Abre la vacante en la fuente oficial y confirma que sigue abierta.",how2:"Revisa qué licencia de TDLR piden. Para empezar, la licencia de aprendiz se saca en línea, sin examen.",how3:"Pregunta lo que falte: salario, horario, horas extra y per diem.",how4:"Aplica directo con el empleador. Nadie te debe cobrar por aplicar.",startH:"¿Apenas empiezas?",startP:"Mira en 2 minutos cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.",startB:"Ver los videos en Academy",legal:"Información recopilada de publicaciones públicas de los empleadores. «Verificada» significa que una persona de Fly Electric Academy revisó la vacante en la fuente oficial en la fecha indicada. «Formulario activo» significa que en esa fecha el formulario oficial de aplicación del empleador estaba visible; una persona todavía no la revisa. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.",
+ es:{sub:"Oportunidades",eyebrow:"Fly Electric Oportunidades",h1:"Trabajo en el oficio eléctrico, <em>revisado y en español</em>",lead:"Vacantes de electricista en Houston y Texas. Te decimos qué puesto es, qué licencia de TDLR piden y dónde aplicar: siempre en la fuente oficial del empleador.",sTotal:"vacantes en la lista",sOk:"verificadas por una persona",sPend:"con formulario oficial activo",notice:"<b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.",fAll:"Todos",fApr:"Aprendiz",fSup:"Foreman / Superintendente",fOtr:"Otros puestos",fZall:"Todo Texas",fZhou:"Área de Houston",fZotr:"Otras ciudades",fOk:"✔ Solo verificadas",navEmp:"Empresas",qPh:"Buscar por puesto, empresa o ciudad",cnt:"vacantes",sc:{comercial:"Construcción comercial",dc:"Data Centers",solar:"Energía solar",industrial:"Industria y energía"},shr:"Compartir esta vacante",shrTxt:"Vacante de electricista en Fly Electric Oportunidades:",copied:"Enlace copiado",howH:"Antes de aplicar",how1:"Abre la vacante en la fuente oficial y confirma que sigue abierta.",how2:"Revisa qué licencia de TDLR piden. Para empezar, la licencia de aprendiz se saca en línea, sin examen.",how3:"Pregunta lo que falte: salario, horario, horas extra y per diem.",how4:"Aplica directo con el empleador. Nadie te debe cobrar por aplicar.",startH:"¿Apenas empiezas?",startP:"Mira en 2 minutos cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.",startB:"Ver los videos en Academy",legal:"Información recopilada de publicaciones públicas de los empleadores. «Verificada» significa que una persona de Fly Electric Academy revisó la vacante en la fuente oficial en la fecha indicada. «Formulario activo» significa que en esa fecha el formulario oficial de aplicación del empleador estaba visible; una persona todavía no la revisa. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.",
   ok:"Verificada",pend:"Formulario activo",nw:"NUEVA",lv:{aprendiz:"Aprendiz",journeyman:"Journeyman",supervision:"Supervisión",otros:"Otros puestos"},req:"Requisitos",pay:"Pago publicado",na:"Por confirmar con el empleador",nopay:"No publicado",ver:"Verificada por una persona el",chk:"Formulario oficial visto el",apply:"Ver y aplicar en la fuente oficial ↗",empty:"No hay vacantes con estos filtros por ahora.",upd:"Actualizado el"},
- en:{sub:"Opportunities",eyebrow:"Fly Electric Opportunities",h1:"Electrical trade jobs, <em>reviewed and in Spanish</em>",lead:"Electrician openings in Houston and Texas. We tell you what the job is, which TDLR license it requires and where to apply: always at the employer's official source.",sTotal:"openings listed",sOk:"verified by a person",sPend:"with an active official form",notice:"<b>Fly charges nothing, is not a staffing agency and does not hire for these companies.</b> We only gather public postings. Before applying, confirm with the employer that the job is still open and its terms. Never pay for a job.",fAll:"All",fApr:"Apprentice",fSup:"Foreman / Superintendent",fOtr:"Other roles",fZall:"All Texas",fZhou:"Houston area",fZotr:"Other cities",fOk:"✔ Verified only",howH:"Before you apply",how1:"Open the posting at the official source and confirm it is still open.",how2:"Check which TDLR license is required. To start, the apprentice license is online, with no exam.",how3:"Ask what's missing: pay, schedule, overtime and per diem.",how4:"Apply directly with the employer. No one should charge you to apply.",startH:"Just starting out?",startP:"Watch, in 2 minutes, how to get an electrician job in Texas step by step, and what electricians earn according to government data.",startB:"Watch the videos on Academy",legal:"Information gathered from employers' public postings. “Verified” means a person from Fly Electric Academy reviewed the posting at the official source on the date shown. “Active form” means the employer's official application form was visible on that date; a person has not reviewed it yet. Any opening may close at any time. Fly Electric Solutions LLC is not affiliated with these companies. Work authorization is required to work formally in the U.S.",
+ en:{sub:"Opportunities",eyebrow:"Fly Electric Opportunities",h1:"Electrical trade jobs, <em>reviewed and in Spanish</em>",lead:"Electrician openings in Houston and Texas. We tell you what the job is, which TDLR license it requires and where to apply: always at the employer's official source.",sTotal:"openings listed",sOk:"verified by a person",sPend:"with an active official form",notice:"<b>Fly charges nothing, is not a staffing agency and does not hire for these companies.</b> We only gather public postings. Before applying, confirm with the employer that the job is still open and its terms. Never pay for a job.",fAll:"All",fApr:"Apprentice",fSup:"Foreman / Superintendent",fOtr:"Other roles",fZall:"All Texas",fZhou:"Houston area",fZotr:"Other cities",fOk:"✔ Verified only",navEmp:"Employers",qPh:"Search by job, company or city",cnt:"openings",sc:{comercial:"Commercial construction",dc:"Data Centers",solar:"Solar energy",industrial:"Industrial & power"},shr:"Share this opening",shrTxt:"Electrician opening on Fly Electric Opportunities:",copied:"Link copied",howH:"Before you apply",how1:"Open the posting at the official source and confirm it is still open.",how2:"Check which TDLR license is required. To start, the apprentice license is online, with no exam.",how3:"Ask what's missing: pay, schedule, overtime and per diem.",how4:"Apply directly with the employer. No one should charge you to apply.",startH:"Just starting out?",startP:"Watch, in 2 minutes, how to get an electrician job in Texas step by step, and what electricians earn according to government data.",startB:"Watch the videos on Academy",legal:"Information gathered from employers' public postings. “Verified” means a person from Fly Electric Academy reviewed the posting at the official source on the date shown. “Active form” means the employer's official application form was visible on that date; a person has not reviewed it yet. Any opening may close at any time. Fly Electric Solutions LLC is not affiliated with these companies. Work authorization is required to work formally in the U.S.",
   ok:"Verified",pend:"Active form",nw:"NEW",lv:{aprendiz:"Apprentice",journeyman:"Journeyman",supervision:"Supervision",otros:"Other roles"},req:"Requirements",pay:"Published pay",na:"To be confirmed with the employer",nopay:"Not published",ver:"Verified by a person on",chk:"Official form seen on",apply:"View and apply at the official source ↗",empty:"No openings match these filters right now.",upd:"Updated"}
 };
-var L="es",F={lvl:"all",zone:"all",ok:false};
+var L="es",F={lvl:"all",zone:"all",sector:"all",ok:false,q:""};
+var SECS=["dc","solar","industrial","comercial"];
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 try{var s=localStorage.getItem("fly-lang");if(s==="en"||s==="es")L=s;}catch(e){}
 function fmtDate(d){var p=d.split("-");var m=L==="es"?["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return L==="es"?(+p[2])+" "+m[p[1]-1]+" "+p[0]:m[p[1]-1]+" "+(+p[2])+", "+p[0];}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]});}
@@ -940,20 +986,35 @@ function render(){
   document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===L)});
   var okN=JOBS.filter(function(j){return j.status==="ok"}).length;
   document.getElementById("sTotal").textContent=JOBS.length;document.getElementById("sOk").textContent=okN;document.getElementById("sPend").textContent=JOBS.length-okN;document.getElementById("sPend").parentNode.style.display=(JOBS.length-okN)?"":"none";
-  var list=JOBS.filter(function(j){return (F.lvl==="all"||j.lvl===F.lvl)&&(F.zone==="all"||j.zone===F.zone)&&(!F.ok||j.status==="ok")})
+  document.getElementById("q").placeholder=t.qPh;document.getElementById("q").setAttribute("aria-label",t.qPh);
+  document.querySelectorAll('[data-f="lvl"],[data-f="zone"]').forEach(function(b){if(b.dataset.v==="all")return;var n=JOBS.filter(function(j){return j[b.dataset.f]===b.dataset.v}).length;b.style.display=n?"":"none";});
+  var present=SECS.filter(function(s){return JOBS.some(function(j){return j.sector===s})});
+  document.getElementById("secSep").style.display=present.length>1?"":"none";document.getElementById("secBox").style.display=present.length>1?"contents":"none";
+  document.getElementById("secBox").innerHTML=present.length>1?['all'].concat(present).map(function(s){return '<button class="f" data-f="sector" data-v="'+s+'" aria-pressed="'+(F.sector===s)+'">'+(s==="all"?t.fAll:t.sc[s])+'</button>'}).join(""):"";
+  var qq=norm(F.q).split(/\s+/).filter(Boolean);
+  var list=JOBS.filter(function(j){var hay=norm([j.title.es,j.title.en,j.company,j.city,t.lv[j.lvl],t.sc[j.sector]].join(" "));return (F.lvl==="all"||j.lvl===F.lvl)&&(F.zone==="all"||j.zone===F.zone)&&(F.sector==="all"||j.sector===F.sector)&&(!F.ok||j.status==="ok")&&qq.every(function(w){return hay.indexOf(w)>-1})})
     .sort(function(a,b){return (a.status==="ok"?0:1)-(b.status==="ok"?0:1)});
-  var h=list.map(function(j){var ok=j.status==="ok";return '<article class="job'+(ok?' ok':'')+'"><div class="job-top"><div><div class="lvl">'+t.lv[j.lvl]+(j.new?'<span class="new">'+t.nw+'</span>':'')+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+(ok?'ok">✔ '+t.ok:'pend">'+t.pend)+'</span></div>'+
+  document.getElementById("count").textContent=list.length+" "+t.cnt;
+  var h=list.map(function(j){var ok=j.status==="ok";return '<article class="job'+(ok?' ok':'')+'" id="v-'+esc(j.id)+'"><div class="job-top"><div><div class="lvl">'+t.lv[j.lvl]+(j.sector!=="comercial"?'<span class="sec">'+t.sc[j.sector]+'</span>':'')+(j.new?'<span class="new">'+t.nw+'</span>':'')+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+(ok?'ok">✔ '+t.ok:'pend">'+t.pend)+'</span></div>'+
     '<dl class="facts">'+row(t.req,j.req&&j.req[L],t.na)+row(t.pay,j.pay&&j.pay[L],t.nopay)+'</dl>'+
     '<div class="meta">'+(ok?t.ver+' '+fmtDate(j.verified)+' · ':'')+t.chk+' '+fmtDate(j.checked)+'</div>'+
-    '<a class="btn '+(ok?'btn-yellow':'btn-ghost')+'" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">'+t.apply+'</a></article>'}).join("");
+    '<div class="actions"><a class="btn '+(ok?'btn-yellow':'btn-ghost')+'" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">'+t.apply+'</a><button type="button" class="share" data-share="'+esc(j.id)+'" aria-label="'+t.shr+'" title="'+t.shr+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div></article>'}).join("");
   document.getElementById("list").innerHTML=h||'<div class="empty">'+t.empty+'</div>';
 }
+document.getElementById("q").addEventListener("input",function(e){F.q=e.target.value;render();});
+document.getElementById("list").addEventListener("click",function(e){var b=e.target.closest("[data-share]");if(!b)return;var j=JOBS.filter(function(x){return x.id===b.dataset.share})[0];if(!j)return;var t=T[L];
+  var url="https://flyelectricsolution.com/oportunidades#v-"+encodeURIComponent(j.id);var txt=t.shrTxt+" "+j.title[L]+" · "+j.company+" · "+j.city;
+  if(navigator.share){navigator.share({title:j.title[L],text:txt,url:url}).catch(function(){});}
+  else{window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+url),"_blank","noopener");}});
+function goHash(){var id=decodeURIComponent((location.hash||"").replace(/^#/,""));if(!/^v-/.test(id))return;var el=document.getElementById(id);if(!el){F={lvl:"all",zone:"all",sector:"all",ok:false,q:""};document.getElementById("q").value="";document.querySelectorAll('#filters [data-f]').forEach(function(x){x.setAttribute("aria-pressed",x.dataset.v==="all")});document.getElementById("onlyOk").setAttribute("aria-pressed","false");render();el=document.getElementById(id);}
+  if(el){el.classList.add("hl");setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"center"})},150);}}
+window.addEventListener("hashchange",goHash);
 document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.id==="onlyOk"){F.ok=!F.ok;b.setAttribute("aria-pressed",F.ok);}
   else{F[b.dataset.f]=b.dataset.v;document.querySelectorAll('[data-f="'+b.dataset.f+'"]').forEach(function(x){x.setAttribute("aria-pressed",x===b)});}
   render();});
 document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){L=b.dataset.lang;try{localStorage.setItem("fly-lang",L)}catch(e){}render();});});
-render();
+render();goHash();
 </script>
 </body>
 </html>

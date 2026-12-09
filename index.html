@@ -236,6 +236,8 @@ body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{
 .nav-est{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:100px;border:1px solid rgba(0,170,255,.6);color:var(--blue);font-family:'Syne',sans-serif;font-size:13px;font-weight:700;text-decoration:none;transition:background .2s,box-shadow .2s}
 .nav-est:hover{background:rgba(0,170,255,.1);box-shadow:0 0 18px rgba(0,170,255,.3)}
 .nav-est svg{flex-shrink:0}
+@media(max-width:1440px){.nav-jobs span,.nav-emp span{display:none}.nav-jobs,.nav-emp{padding:9px 11px}}
+@media(max-width:400px){.nav-emp{display:none!important}}
 @media(max-width:540px){.nav-est{padding:8px 10px}.nav-est span{display:none}}
 /* Mobile: keep the EN/ES switch fully on screen */
 @media(max-width:640px){.lang-switch .lang-btn{padding:6px 10px}.lang-switch{flex-shrink:0}}
@@ -1092,6 +1094,14 @@ body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
       <span>Academy</span>
     </a>
+    <a href="/oportunidades" class="nav-academy nav-jobs" aria-label="Fly Electric Oportunidades">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      <span data-i18n="nav-jobs">Jobs</span>
+    </a>
+    <a href="/empresas" class="nav-academy nav-emp" aria-label="Fly Electric Partner Network">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
+      <span data-i18n="nav-emp">Employers</span>
+    </a>
     <a href="tel:+17133842411" class="nav-phone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.27-.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 17z"/></svg>
       (713) 384-2411
@@ -1642,6 +1652,7 @@ body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{
           <a href="#quote" onclick="goToSlide(6);return false">Quote</a>
           <a href="/academy">Academy</a>
           <a href="/oportunidades">Jobs · Oportunidades</a>
+          <a href="/empresas">Employers · Empresas</a>
           <a href="tel:+17133842411">(713) 384-2411</a>
         </div>
         <div class="footer-social">
@@ -1978,6 +1989,8 @@ const LANG = {
     'nav-tools': 'Price Estimator',
     'hero-est': 'Want a price now? <b>Get an instant estimate →</b>',
     'hero-cta4': 'Electrician Jobs',
+    'nav-jobs': 'Jobs',
+    'nav-emp': 'Employers',
     'hero-cta3': 'Fly Electric Academy',
     'hero-tag-text': 'Licensed & Insured · Houston, Texas',
     'hero-h1': 'Power Your<br><strong>World</strong> with<br><em>Confidence</em>',
@@ -2070,6 +2083,8 @@ const LANG = {
     'nav-tools': 'Estimador de precios',
     'hero-est': '¿Quieres un precio ya? <b>Calcula tu estimado al instante →</b>',
     'hero-cta4': 'Oportunidades de empleo',
+    'nav-jobs': 'Oportunidades',
+    'nav-emp': 'Empresas',
     'hero-cta3': 'Fly Electric Academy',
     'hero-tag-text': 'Licenciados y Asegurados · Houston, Texas',
     'hero-h1': 'Impulsa Tu<br><strong>Mundo</strong> con<br><em>Seguridad</em>',
