@@ -70,6 +70,8 @@ main{padding:28px 0 64px}
 .job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .badge{flex-shrink:0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:100px;white-space:nowrap}
 .badge.ok{background:rgba(34,197,94,.14);color:var(--green)}
+.job-top .badge{white-space:normal;max-width:44%;text-align:center;line-height:1.25}
+.badge.rad{background:rgba(255,214,10,.12);color:var(--yellow)}
 .badge.pend{background:rgba(0,170,255,.14);color:var(--blue)}
 .new{display:inline-block;margin-left:8px;font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:100px;background:var(--yellow);color:#0a0f1e;vertical-align:2px}
 .lvl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
@@ -166,7 +168,7 @@ footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
         <a class="btn btn-yellow" href="/academy" data-i="startB">Ver los videos en Academy</a>
       </div>
     </div>
-    <p class="legal" data-i="legal">Información recopilada de publicaciones públicas de los empleadores. «Verificada» significa que una persona de Fly Electric Academy revisó la vacante en la fuente oficial en la fecha indicada. «Formulario activo» significa que en esa fecha el formulario oficial de aplicación del empleador estaba visible; una persona todavía no la revisa. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.</p>
+    <p class="legal" data-i="legal">Información recopilada de publicaciones públicas de los empleadores. Cada vacante indica cómo se comprobó: «Verificada por el Radar» significa que nuestro sistema automatizado Fly Workforce Radar encontró la vacante abierta en la fuente oficial en la fecha indicada; «Revisada por una persona» significa que alguien de Fly Electric la abrió y la revisó; «Confirmada por el empleador» significa que la empresa nos la confirmó directamente; «Formulario activo» significa que solo se comprobó que el formulario oficial estaba visible. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.</p>
   </div>
 </main>
 
@@ -185,7 +187,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "vLsIxyBtBc",
 "lvl": "supervision",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -209,7 +211,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "kF71J8NTFc",
 "lvl": "supervision",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -230,7 +232,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "ogRwBvMuEa",
 "lvl": "journeyman",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -251,7 +253,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "tz4w9ULn9E",
 "lvl": "journeyman",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -272,7 +274,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "MwvG6ziYVz",
 "lvl": "aprendiz",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -293,7 +295,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "BaQVocHths",
 "lvl": "supervision",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -314,7 +316,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "RMFWPbHIhQ",
 "lvl": "supervision",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -335,7 +337,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "0zHSlask7P",
 "lvl": "journeyman",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -356,7 +358,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "ZLxCaM3jzd",
 "lvl": "otros",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -377,7 +379,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "oEsGNGA6ZW",
 "lvl": "aprendiz",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -398,7 +400,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "5489066008",
 "lvl": "otros",
 "zone": "houston",
-"status": "ok",
+"status": "person",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -422,7 +424,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "2026-1750",
 "lvl": "aprendiz",
 "zone": "houston",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -443,7 +445,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "uttnKC8Iom",
 "lvl": "aprendiz",
 "zone": "houston",
-"status": "pend",
+"status": "form",
 "new": true,
 "verified": "",
 "checked": "2026-12-08",
@@ -467,7 +469,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "PCtW2ohm0E",
 "lvl": "aprendiz",
 "zone": "houston",
-"status": "pend",
+"status": "form",
 "new": true,
 "verified": "",
 "checked": "2026-12-08",
@@ -491,7 +493,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "sbwhEoSuJQ",
 "lvl": "aprendiz",
 "zone": "houston",
-"status": "pend",
+"status": "form",
 "new": true,
 "verified": "",
 "checked": "2026-12-08",
@@ -512,7 +514,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "4472597009",
 "lvl": "supervision",
 "zone": "dfw",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -533,7 +535,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "MUVKFm3WPN",
 "lvl": "journeyman",
 "zone": "dfw",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -554,7 +556,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "4726473006",
 "lvl": "otros",
 "zone": "dfw",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -575,7 +577,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "389",
 "lvl": "aprendiz",
 "zone": "dfw",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -596,7 +598,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "471",
 "lvl": "aprendiz",
 "zone": "dfw",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -617,7 +619,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "4506660009",
 "lvl": "aprendiz",
 "zone": "austin",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -638,7 +640,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "4509760009",
 "lvl": "journeyman",
 "zone": "austin",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -659,7 +661,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "4444152009",
 "lvl": "supervision",
 "zone": "austin",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -680,7 +682,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "FsDgFjQmgy",
 "lvl": "aprendiz",
 "zone": "austin",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -704,7 +706,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "8910020002",
 "lvl": "journeyman",
 "zone": "austin",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -725,7 +727,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "asJSYiD3lG",
 "lvl": "aprendiz",
 "zone": "austin",
-"status": "pend",
+"status": "form",
 "new": true,
 "verified": "",
 "checked": "2026-12-08",
@@ -749,7 +751,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "472",
 "lvl": "aprendiz",
 "zone": "austin",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -770,7 +772,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "xYahClfLBy",
 "lvl": "supervision",
 "zone": "amarillo",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -794,7 +796,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "RcrNWIolw5",
 "lvl": "aprendiz",
 "zone": "amarillo",
-"status": "ok",
+"status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -818,7 +820,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "390",
 "lvl": "aprendiz",
 "zone": "otras",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -839,7 +841,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "51545",
 "lvl": "aprendiz",
 "zone": "otras",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -860,7 +862,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "6251462004",
 "lvl": "otros",
 "zone": "otras",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -884,7 +886,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "612",
 "lvl": "aprendiz",
 "zone": "otras",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -905,7 +907,7 @@ var JOBS = /*OPP_DATA*/[
 "id": "620",
 "lvl": "aprendiz",
 "zone": "otras",
-"status": "ok",
+"status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
@@ -924,9 +926,9 @@ var JOBS = /*OPP_DATA*/[
 }
 ];
 var T = {
- es:{sub:"Oportunidades",eyebrow:"Fly Electric Oportunidades",h1:"Trabajo en el oficio eléctrico, <em>revisado y en español</em>",lead:"Vacantes de electricista en Houston y Texas. Te decimos qué puesto es, qué licencia de TDLR piden y dónde aplicar: siempre en la fuente oficial del empleador.",sTotal:"vacantes en la lista",sOk:"verificadas por una persona",sPend:"con formulario oficial activo",notice:"<b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.",fAll:"Todos",fApr:"Aprendiz",fSup:"Foreman / Superintendente",fOtr:"Otros puestos",fZall:"Todo Texas",fZhou:"Área de Houston",fZotr:"Otras ciudades",fOk:"✔ Solo verificadas",howH:"Antes de aplicar",how1:"Abre la vacante en la fuente oficial y confirma que sigue abierta.",how2:"Revisa qué licencia de TDLR piden. Para empezar, la licencia de aprendiz se saca en línea, sin examen.",how3:"Pregunta lo que falte: salario, horario, horas extra y per diem.",how4:"Aplica directo con el empleador. Nadie te debe cobrar por aplicar.",startH:"¿Apenas empiezas?",startP:"Mira en 2 minutos cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.",startB:"Ver los videos en Academy",legal:"Información recopilada de publicaciones públicas de los empleadores. «Verificada» significa que una persona de Fly Electric Academy revisó la vacante en la fuente oficial en la fecha indicada. «Formulario activo» significa que en esa fecha el formulario oficial de aplicación del empleador estaba visible; una persona todavía no la revisa. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.",
+ es:{sub:"Oportunidades",eyebrow:"Fly Electric Oportunidades",h1:"Trabajo en el oficio eléctrico, <em>revisado y en español</em>",lead:"Vacantes de electricista en Houston y Texas. Te decimos qué puesto es, qué licencia de TDLR piden y dónde aplicar: siempre en la fuente oficial del empleador.",sTotal:"vacantes en la lista",sOk:"verificadas",sPend:"revisadas por una persona",st:{radar:"Verificada por el Radar",person:"Revisada por una persona",emp:"Confirmada por el empleador",form:"Formulario activo"},by:{radar:"Verificada por Fly Workforce Radar el",person:"Revisada por una persona el",emp:"Confirmada por el empleador el"},notice:"<b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.",fAll:"Todos",fApr:"Aprendiz",fSup:"Foreman / Superintendente",fOtr:"Otros puestos",fZall:"Todo Texas",fZhou:"Área de Houston",fZotr:"Otras ciudades",fOk:"✔ Solo verificadas",howH:"Antes de aplicar",how1:"Abre la vacante en la fuente oficial y confirma que sigue abierta.",how2:"Revisa qué licencia de TDLR piden. Para empezar, la licencia de aprendiz se saca en línea, sin examen.",how3:"Pregunta lo que falte: salario, horario, horas extra y per diem.",how4:"Aplica directo con el empleador. Nadie te debe cobrar por aplicar.",startH:"¿Apenas empiezas?",startP:"Mira en 2 minutos cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.",startB:"Ver los videos en Academy",legal:"Información recopilada de publicaciones públicas de los empleadores. Cada vacante indica cómo se comprobó: «Verificada por el Radar» significa que nuestro sistema automatizado Fly Workforce Radar encontró la vacante abierta en la fuente oficial en la fecha indicada; «Revisada por una persona» significa que alguien de Fly Electric la abrió y la revisó; «Confirmada por el empleador» significa que la empresa nos la confirmó directamente; «Formulario activo» significa que solo se comprobó que el formulario oficial estaba visible. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.",
   ok:"Verificada",pend:"Formulario activo",nw:"NUEVA",lv:{aprendiz:"Aprendiz",journeyman:"Journeyman",supervision:"Supervisión",otros:"Otros puestos"},req:"Requisitos",pay:"Pago publicado",na:"Por confirmar con el empleador",nopay:"No publicado",ver:"Verificada por una persona el",chk:"Formulario oficial visto el",apply:"Ver y aplicar en la fuente oficial ↗",empty:"No hay vacantes con estos filtros por ahora.",upd:"Actualizado el"},
- en:{sub:"Opportunities",eyebrow:"Fly Electric Opportunities",h1:"Electrical trade jobs, <em>reviewed and in Spanish</em>",lead:"Electrician openings in Houston and Texas. We tell you what the job is, which TDLR license it requires and where to apply: always at the employer's official source.",sTotal:"openings listed",sOk:"verified by a person",sPend:"with an active official form",notice:"<b>Fly charges nothing, is not a staffing agency and does not hire for these companies.</b> We only gather public postings. Before applying, confirm with the employer that the job is still open and its terms. Never pay for a job.",fAll:"All",fApr:"Apprentice",fSup:"Foreman / Superintendent",fOtr:"Other roles",fZall:"All Texas",fZhou:"Houston area",fZotr:"Other cities",fOk:"✔ Verified only",howH:"Before you apply",how1:"Open the posting at the official source and confirm it is still open.",how2:"Check which TDLR license is required. To start, the apprentice license is online, with no exam.",how3:"Ask what's missing: pay, schedule, overtime and per diem.",how4:"Apply directly with the employer. No one should charge you to apply.",startH:"Just starting out?",startP:"Watch, in 2 minutes, how to get an electrician job in Texas step by step, and what electricians earn according to government data.",startB:"Watch the videos on Academy",legal:"Information gathered from employers' public postings. “Verified” means a person from Fly Electric Academy reviewed the posting at the official source on the date shown. “Active form” means the employer's official application form was visible on that date; a person has not reviewed it yet. Any opening may close at any time. Fly Electric Solutions LLC is not affiliated with these companies. Work authorization is required to work formally in the U.S.",
+ en:{sub:"Opportunities",eyebrow:"Fly Electric Opportunities",h1:"Electrical trade jobs, <em>reviewed and in Spanish</em>",lead:"Electrician openings in Houston and Texas. We tell you what the job is, which TDLR license it requires and where to apply: always at the employer's official source.",sTotal:"openings listed",sOk:"verified",sPend:"reviewed by a person",st:{radar:"Verified by Radar",person:"Reviewed by a person",emp:"Confirmed by employer",form:"Active form"},by:{radar:"Verified by Fly Workforce Radar on",person:"Reviewed by a person on",emp:"Confirmed by the employer on"},notice:"<b>Fly charges nothing, is not a staffing agency and does not hire for these companies.</b> We only gather public postings. Before applying, confirm with the employer that the job is still open and its terms. Never pay for a job.",fAll:"All",fApr:"Apprentice",fSup:"Foreman / Superintendent",fOtr:"Other roles",fZall:"All Texas",fZhou:"Houston area",fZotr:"Other cities",fOk:"✔ Verified only",howH:"Before you apply",how1:"Open the posting at the official source and confirm it is still open.",how2:"Check which TDLR license is required. To start, the apprentice license is online, with no exam.",how3:"Ask what's missing: pay, schedule, overtime and per diem.",how4:"Apply directly with the employer. No one should charge you to apply.",startH:"Just starting out?",startP:"Watch, in 2 minutes, how to get an electrician job in Texas step by step, and what electricians earn according to government data.",startB:"Watch the videos on Academy",legal:"Information gathered from employers' public postings. Each opening shows how it was checked: “Verified by Radar” means our automated Fly Workforce Radar found it open at the official source on the date shown; “Reviewed by a person” means someone at Fly Electric opened and reviewed it; “Confirmed by employer” means the company confirmed it to us directly; “Active form” means only that the official form was visible. Any opening may close at any time. Fly Electric Solutions LLC is not affiliated with these companies. Work authorization is required to work formally in the U.S.",
   ok:"Verified",pend:"Active form",nw:"NEW",lv:{aprendiz:"Apprentice",journeyman:"Journeyman",supervision:"Supervision",otros:"Other roles"},req:"Requirements",pay:"Published pay",na:"To be confirmed with the employer",nopay:"Not published",ver:"Verified by a person on",chk:"Official form seen on",apply:"View and apply at the official source ↗",empty:"No openings match these filters right now.",upd:"Updated"}
 };
 var L="es",F={lvl:"all",zone:"all",ok:false};
@@ -938,13 +940,13 @@ function render(){
   var t=T[L];document.documentElement.lang=L;
   document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(t[k]!=null)el.innerHTML=t[k];});
   document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===L)});
-  var okN=JOBS.filter(function(j){return j.status==="ok"}).length;
-  document.getElementById("sTotal").textContent=JOBS.length;document.getElementById("sOk").textContent=okN;document.getElementById("sPend").textContent=JOBS.length-okN;document.getElementById("sPend").parentNode.style.display=(JOBS.length-okN)?"":"none";
-  var list=JOBS.filter(function(j){return (F.lvl==="all"||j.lvl===F.lvl)&&(F.zone==="all"||j.zone===F.zone)&&(!F.ok||j.status==="ok")})
-    .sort(function(a,b){return (a.status==="ok"?0:1)-(b.status==="ok"?0:1)});
-  var h=list.map(function(j){var ok=j.status==="ok";return '<article class="job'+(ok?' ok':'')+'"><div class="job-top"><div><div class="lvl">'+t.lv[j.lvl]+(j.new?'<span class="new">'+t.nw+'</span>':'')+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+(ok?'ok">✔ '+t.ok:'pend">'+t.pend)+'</span></div>'+
+  var okN=JOBS.filter(function(j){return j.status!=="form"}).length,huN=JOBS.filter(function(j){return j.status==="person"||j.status==="emp"}).length;
+  document.getElementById("sTotal").textContent=JOBS.length;document.getElementById("sOk").textContent=okN;document.getElementById("sPend").textContent=huN;document.getElementById("sPend").parentNode.style.display=huN?"":"none";
+  var list=JOBS.filter(function(j){return (F.lvl==="all"||j.lvl===F.lvl)&&(F.zone==="all"||j.zone===F.zone)&&(!F.ok||j.status!=="form")})
+    .sort(function(a,b){var r={emp:0,person:1,radar:2,form:3};return r[a.status]-r[b.status]});
+  var h=list.map(function(j){var ok=j.status!=="form";return '<article class="job'+(ok?' ok':'')+'"><div class="job-top"><div><div class="lvl">'+t.lv[j.lvl]+(j.new?'<span class="new">'+t.nw+'</span>':'')+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+(j.status==="form"?'pend">'+t.st.form:(j.status==="radar"?'rad">'+t.st.radar:'ok">✔ '+t.st[j.status]))+'</span></div>'+
     '<dl class="facts">'+row(t.req,j.req&&j.req[L],t.na)+row(t.pay,j.pay&&j.pay[L],t.nopay)+'</dl>'+
-    '<div class="meta">'+(ok?t.ver+' '+fmtDate(j.verified)+' · ':'')+t.chk+' '+fmtDate(j.checked)+'</div>'+
+    '<div class="meta">'+(ok?t.by[j.status]+' '+fmtDate(j.verified)+' · ':'')+t.chk+' '+fmtDate(j.checked)+'</div>'+
     '<a class="btn '+(ok?'btn-yellow':'btn-ghost')+'" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">'+t.apply+'</a></article>'}).join("");
   document.getElementById("list").innerHTML=h||'<div class="empty">'+t.empty+'</div>';
 }
