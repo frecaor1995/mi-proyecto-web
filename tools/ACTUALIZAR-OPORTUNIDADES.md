@@ -19,3 +19,25 @@
 4. Abrir PR → revisar la vista previa de Vercel → publicar solo con el «sí, publícalo» de Fredy.
 
 Reglas: no se conectan las bases privadas del Radar; el CSV y las evidencias internas no se suben al repositorio (que es público); solo se publican el enlace oficial y los datos de la ficha.
+
+## Rutas exactas
+
+**Dónde deja el Radar los archivos (computadora de Fredy):**
+`C:\Users\sirua\mi-proyecto-web\fly-workforce-radar\outputs\fwr-operacion-AAAA-MM-DD\`
+- `FLY-OPORTUNIDADES-WEB-NN-VACANTES.zip` → el CSV consolidado + los 6 PDF (fuente principal).
+- `FLY-VACANTES-PUBLICAS-ES-EN-DEFINITIVO.csv` → detalle (licencia, horas, overtime, per diem, viajes).
+- `FLY-BITACORA-REVALIDACION.csv` → fecha/hora de revisión por requisición.
+- `..\fly-partner-network\FLY-PARTNER-NETWORK-MAESTRO.xlsx` → hoja «Edición profesional», columna «Corte Houston».
+
+**Dónde quedan en la web (repositorio `mi-proyecto-web`):**
+- Vacantes: dentro de `oportunidades.html`, bloque `var JOBS = /*OPP_DATA*/[...]` (lo escribe el script; no editar a mano).
+- Informes: `informes/fly-dc-campo-es.pdf`, `fly-dc-campo-en.pdf`, `fly-dc-prof-es.pdf`, `fly-dc-prof-en.pdf`, `fly-general-es.pdf`, `fly-general-en.pdf` (nombres fijos; el script los reemplaza).
+- Correcciones manuales: `tools/fwr-overrides.json`.
+
+**Comando completo de una actualización:**
+```
+python3 tools/fwr_import.py ZIP --fecha AAAA-MM-DD \
+  --detalle FLY-VACANTES-PUBLICAS-ES-EN-DEFINITIVO.csv \
+  --verificacion FLY-BITACORA-REVALIDACION.csv FLY-VACANTES-PUBLICAS-ES-EN-DEFINITIVO.csv FLY-PARTNER-NETWORK-MAESTRO.xlsx
+```
+Cada vacante muestra la fecha y hora (Houston) más reciente registrada para ella.

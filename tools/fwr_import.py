@@ -3,6 +3,9 @@
 
 Uso:  python3 tools/fwr_import.py RUTA_AL_PAQUETE(.zip o carpeta) [--fecha AAAA-MM-DD] [--detalle FLY-VACANTES-PUBLICAS-ES-EN-DEFINITIVO.csv]
 
+--verificacion ARCHIVO [ARCHIVO...] (opcional): registros de revisión del Radar (FLY-BITACORA-REVALIDACION.csv,
+  FLY-VACANTES-PUBLICAS-ES-EN-DEFINITIVO.csv, FLY-PARTNER-NETWORK-MAESTRO.xlsx). Toma la fecha y hora más reciente
+  registrada para cada requisición. Si una vacante no aparece en ningún registro, se usa la fecha del paquete.
 --detalle (opcional): CSV detallado del Radar (columnas eid, lic_*, cert, hours, ot_*, pd_*, lod_*, travel_*).
 Completa licencia y condiciones (horas extra, per diem, alojamiento, viajes) de las vacantes que coincidan por ID.
 
@@ -111,6 +114,22 @@ def main():
     det = {}
     if "--detalle" in sys.argv:
         det = {r["eid"].strip(): r for r in csv.DictReader(open(sys.argv[sys.argv.index("--detalle") + 1], encoding="utf-8-sig"))}
+    ver = {}
+    if "--verificacion" in sys.argv:
+        i = sys.argv.index("--verificacion") + 1
+        while i < len(sys.argv) and not sys.argv[i].startswith("--"):
+            f = sys.argv[i]; i += 1
+            if f.lower().endswith(".xlsx"):
+                import openpyxl
+                wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
+                if "Edición profesional" in wb.sheetnames:
+                    for r in list(wb["Edición profesional"].iter_rows(values_only=True))[3:]:
+                        if r[0] and r[17]: ver.setdefault(str(r[0]).strip(), []).append(str(r[17]).strip())
+            else:
+                for r in csv.DictReader(open(f, encoding="utf-8-sig")):
+                    rid = (r.get("ID") or r.get("eid") or "").strip()
+                    ts = (r.get("Hora Houston") or r.get("checked") or "").strip()
+                    if rid and ts and not (r.get("Dictamen", "").lower().startswith("excluida")): ver.setdefault(rid, []).append(ts)
     NP = ("no publicado", "not published", "")
     def pub(v): return v and v.strip().lower() not in NP and not v.strip().lower().startswith("no publicado")
     seen_url, seen_id, jobs, dups = set(), set(), [], []
@@ -126,7 +145,7 @@ def main():
             "sector": OVR["sector"].get(rid) or sector_of(r, role),
             "status": st.get("status", "radar"),
             "new": rid not in old,
-            "verified": st.get("date", fecha), "checked": fecha,
+            "verified": st.get("date") or (max(ver[rid]) if rid in ver else fecha), "checked": max(ver[rid]) if rid in ver else fecha,
             "title": {"es": r["title_es"].strip(), "en": r["title_en"].strip()},
             "company": r["company"].strip(), "city": r["location"].strip(),
             "req": {"es": r["requirements_es"].strip(), "en": r["requirements_en"].strip()},
@@ -165,6 +184,7 @@ def main():
     html = re.sub(r"var REPORTS = /\*REP_DATA\*/\[.*?\];", "var REPORTS = /*REP_DATA*/" + json.dumps([{k: v for k, v in r.items() if k != "redacted"} for r in reps], ensure_ascii=False) + ";", html, flags=re.S)
     open(HTML, "w", encoding="utf-8").write(html)
     C = collections.Counter
+    if ver: print("Fecha individual de verificación en", sum(1 for j in jobs if j["id"] in ver), "de", len(jobs), "vacantes")
     if det: print("Detalle aplicado a", sum(1 for j in jobs if j["id"] in det), "vacantes")
     print(f"Vacantes publicadas: {len(jobs)} (nuevas {sum(j['new'] for j in jobs)}, retiradas {len(retired)}, duplicados quitados {len(dups)})")
     print("Retiradas:", [f"{o['company']} · {o['title']['es']} · {o['id']}" for o in retired])
