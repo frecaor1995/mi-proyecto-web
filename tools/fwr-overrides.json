@@ -1,0 +1,9 @@
+{
+  "_nota": "Datos que el Radar no trae. status: person = revisada por una persona de Fly; emp = confirmada por el empleador. Solo se usan si la vacante sigue en el CSV aprobado.",
+  "status": {
+    "5489066008": {"status": "person", "date": "2026-12-08"}
+  },
+  "role": {},
+  "zone": {},
+  "sector": {}
+}

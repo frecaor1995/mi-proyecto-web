@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fly Electric Oportunidades · Trabajo de electricista en Houston y Texas</title>
-<meta name="description" content="Vacantes del oficio eléctrico en Houston y Texas, revisadas por Fly Electric Academy: puesto, licencia TDLR que piden y enlace a la fuente oficial. En español.">
+<title>Fly Electric Oportunidades · Empleos para talento eléctrico y energético en Texas</title>
+<meta name="description" content="Oportunidades laborales para electricistas, técnicos, ingenieros y profesionales en data centers, construcción, industria y energía en Texas. Requisitos claros y aplicación directa en el canal oficial de cada empresa.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://flyelectricsolution.com/oportunidades">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Fly Electric Oportunidades">
-<meta property="og:description" content="Vacantes del oficio eléctrico en Texas, revisadas y explicadas en español. Siempre con la fuente oficial.">
+<meta property="og:description" content="Vacantes para el talento eléctrico y energético: campo, técnicos, ingenieros y data centers. Aplicación directa con cada empresa.">
 <meta property="og:url" content="https://flyelectricsolution.com/oportunidades">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fly Electric Solutions LLC">
@@ -103,6 +103,29 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{margin-right:14px;text-decoration:none;color:var(--muted)}
 footer .wrap>div:first-child{display:flex;flex-wrap:wrap;row-gap:6px}
+.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:900px}
+@media(max-width:820px){.acc{grid-template-columns:repeat(2,1fr)}}
+.acc a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:border-color .15s,transform .15s}
+.acc a:hover{border-color:var(--yellow);transform:translateY(-1px)}
+.acc a[aria-current="true"]{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow)}
+.acc b{display:block;font-family:'Syne',sans-serif;font-size:15px;line-height:1.2}
+.acc span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.acc i{font-style:normal;color:var(--yellow);font-weight:800}
+.active{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:100px;background:rgba(255,214,10,.14);color:var(--yellow);font-size:13px;font-weight:700}
+.chip button{color:var(--yellow);font-weight:800}
+.grp-h{grid-column:1/-1;font-family:'Syne',sans-serif;font-size:20px;margin:10px 0 0}
+.grp-p{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:-8px}
+.sec.dc{border-color:rgba(0,170,255,.55);color:#bfe6ff}
+.sec.afin{border-color:rgba(255,154,31,.55);color:#ffd9a8}
+.dl{margin-top:48px}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.dl-grid{grid-template-columns:1fr}}
+.dl .box h3{font-family:'Syne',sans-serif;font-size:18px;margin-bottom:6px}
+.dl .box p{font-size:14px;margin-bottom:12px}
+.dl .row{display:flex;gap:10px;flex-wrap:wrap}
+.dl .btn{padding:10px 16px;font-size:13px}
+.sub-h{font-size:14px;color:var(--muted);margin:-8px 0 16px}
 </style>
 <!-- Metricool web analytics -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"7c1d14be61f7fe7cd5a095da7bdcf49c"})});</script>
@@ -125,60 +148,50 @@ footer .wrap>div:first-child{display:flex;flex-wrap:wrap;row-gap:6px}
 <section class="hero">
   <div class="wrap">
     <div class="eyebrow"><i></i><span data-i="eyebrow">Fly Electric Oportunidades</span></div>
-    <h1 data-i="h1">Trabajo en el oficio eléctrico, <em>revisado y en español</em></h1>
-    <p class="lead" data-i="lead">Vacantes de electricista en Houston y Texas. Te decimos qué puesto es, qué licencia de TDLR piden y dónde aplicar: siempre en la fuente oficial del empleador.</p>
+    <h1 data-i="h1">Oportunidades laborales para el <em>talento eléctrico y energético</em></h1>
+    <p class="lead" data-i="lead">Encuentra oportunidades para electricistas, técnicos, ingenieros y profesionales en Data Centers, construcción, industria y energía. Consulta los requisitos y aplica directamente en los canales oficiales de cada empresa.</p>
     <div class="stats">
-      <div class="stat"><b id="sTotal">0</b><span data-i="sTotal">vacantes en la lista</span></div>
-      <div class="stat ok"><b id="sOk">0</b><span data-i="sOk">verificadas</span></div>
-      <div class="stat pend"><b id="sPend">0</b><span data-i="sPend">con formulario activo</span></div>
+      <div class="stat"><b id="sTotal">0</b><span data-i="sTotal">vacantes vigentes</span></div>
+      <div class="stat ok"><b id="sDc">0</b><span data-i="sDc">en Data Centers y misión crítica</span></div>
+      <div class="stat pend"><b id="sPro">0</b><span data-i="sPro">para ingenieros, técnicos y profesionales</span></div>
     </div>
-    <div class="notice" data-i="notice"><b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.</div>
+    <nav class="acc" id="acc" aria-label="Accesos"></nav>
+    <p style="margin-top:16px"><a class="btn btn-ghost" href="#informes" id="dlLink" hidden data-i="dlLink">📄 Descargar los informes en PDF</a></p>
+    <div class="notice" data-i="notice"><b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Reunimos vacantes públicas y te llevamos al canal oficial de cada empresa. Antes de aplicar, confirma que la vacante sigue abierta. Nunca pagues por un trabajo.</div>
   </div>
 </section>
 
 <nav class="filters" aria-label="Filtros">
-  <div class="wrap" id="filters">
-    <button class="f" data-f="lvl" data-v="all" aria-pressed="true" data-i="fAll">Todos</button>
-    <button class="f" data-f="lvl" data-v="aprendiz" aria-pressed="false" data-i="fApr">Aprendiz</button>
-    <button class="f" data-f="lvl" data-v="journeyman" aria-pressed="false">Journeyman</button>
-    <button class="f" data-f="lvl" data-v="supervision" aria-pressed="false" data-i="fSup">Foreman / Superintendente</button>
-    <button class="f" data-f="lvl" data-v="otros" aria-pressed="false" data-i="fOtr">Otros puestos</button>
-    <span class="sep"></span>
-    <button class="f" data-f="zone" data-v="all" aria-pressed="true" data-i="fZall">Todo Texas</button>
-    <button class="f" data-f="zone" data-v="houston" aria-pressed="false" data-i="fZhou">Área de Houston</button>
-    <button class="f" data-f="zone" data-v="dfw" aria-pressed="false">Dallas–Fort Worth</button>
-    <button class="f" data-f="zone" data-v="austin" aria-pressed="false">Austin</button>
-    <button class="f" data-f="zone" data-v="amarillo" aria-pressed="false">Amarillo</button>
-    <button class="f" data-f="zone" data-v="otras" aria-pressed="false" data-i="fZotr">Otras ciudades</button>
-    <span class="sep" id="secSep"></span>
-    <span id="secBox" style="display:contents"></span>
-    <span class="sep"></span>
-    <button class="f tog" id="onlyOk" aria-pressed="false" data-i="fOk">✔ Solo verificadas</button>
-  </div>
+  <div class="wrap" id="filters"></div>
 </nav>
 
 <main>
   <div class="wrap">
-    <div class="search"><input id="q" type="search" autocomplete="off" aria-label="Buscar"></div>
+    <div class="search"><input id="q" type="search" autocomplete="off"></div>
+    <div class="active" id="active"></div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="list" id="list"></div>
+
+    <section class="dl" id="informes" hidden>
+      <h2 class="sec-h" style="font-family:'Syne',sans-serif;font-size:clamp(24px,3.4vw,32px);margin-bottom:8px" data-i="dlH">Informes laborales Fly Electric</h2>
+      <p class="sub-h" id="dlSub"></p>
+      <div class="dl-grid" id="dlGrid"></div>
+    </section>
+
     <div class="how">
       <div class="box">
         <h2 data-i="howH">Antes de aplicar</h2>
-        <ol>
-          <li data-i="how1">Abre la vacante en la fuente oficial y confirma que sigue abierta.</li>
-          <li data-i="how2">Revisa qué licencia de TDLR piden. Para empezar, la licencia de aprendiz se saca en línea, sin examen.</li>
-          <li data-i="how3">Pregunta lo que falte: salario, horario, horas extra y per diem.</li>
-          <li data-i="how4">Aplica directo con el empleador. Nadie te debe cobrar por aplicar.</li>
-        </ol>
+        <ol data-i="howL"><li>Abre la vacante en la fuente oficial y confirma que sigue abierta.</li><li>Revisa qué licencia o certificación piden. Para empezar en el oficio, la licencia de aprendiz de TDLR se saca en línea, sin examen.</li><li>Pregunta lo que falte: salario, horario, horas extra, per diem y viajes.</li><li>Aplica directo con el empleador. Nadie te debe cobrar por aplicar.</li></ol>
       </div>
       <div class="box">
         <h2 data-i="startH">¿Apenas empiezas?</h2>
-        <p data-i="startP">Mira en 2 minutos cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.</p>
+        <p data-i="startP">Mira cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.</p>
         <a class="btn btn-yellow" href="/academy" data-i="startB">Ver los videos en Academy</a>
+        <p style="margin-top:14px" data-i="empP">¿Tu empresa contrata talento eléctrico o profesional? Divulgamos tus vacantes gratis.</p>
+        <a class="btn btn-ghost" href="/empresas" data-i="empB">Fly Electric Partner Network</a>
       </div>
     </div>
-    <p class="legal" data-i="legal">Información recopilada de publicaciones públicas de los empleadores. Cada vacante indica cómo se comprobó: «Verificada por el Radar» significa que nuestro sistema automatizado Fly Workforce Radar encontró la vacante abierta en la fuente oficial en la fecha indicada; «Revisada por una persona» significa que alguien de Fly Electric la abrió y la revisó; «Confirmada por el empleador» significa que la empresa nos la confirmó directamente; «Formulario activo» significa que solo se comprobó que el formulario oficial estaba visible. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.</p>
+    <p class="legal" data-i="legal">Información tomada de publicaciones públicas de los empleadores. Cada vacante indica cómo se comprobó: «Verificada por el Radar» significa que nuestro sistema automatizado Fly Workforce Radar encontró la ficha abierta en el portal oficial en la fecha indicada; «Revisada por una persona» significa que alguien de Fly Electric la abrió y la revisó; «Confirmada por el empleador» significa que la empresa nos la confirmó directamente. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric divulga oportunidades de forma gratuita, no garantiza contrataciones y no está afiliada a estas empresas. Las aplicaciones se hacen directamente ante cada empresa. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.</p>
   </div>
 </main>
 
@@ -190,38 +203,149 @@ footer .wrap>div:first-child{display:flex;flex-wrap:wrap;row-gap:6px}
 </footer>
 
 <script>
-/* Actualizar aquí cada semana. Sin nombres ni correos personales: solo el enlace oficial. */
+/* Los datos se generan con tools/fwr_import.py desde el paquete aprobado de Fly Workforce Radar. No editar a mano. */
 var UPDATED = "2026-12-08";
 var JOBS = /*OPP_DATA*/[
 {
-"id": "vLsIxyBtBc",
-"lvl": "supervision",
+"id": "10477966",
+"grp": "P",
+"role": "commissioning",
 "zone": "houston",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero de puesta en servicio AMER-West",
+"en": "Commissioning Engineer, AMER-West ACx"
+},
+"company": "Amazon AWS",
+"city": "Houston / Austin / Dallas, TX y otras sedes",
+"req": {
+"es": "5+ años en ingeniería, arranque o commissioning de instalaciones eléctricas y mecánicas.",
+"en": "5+ years in engineering, startup or commissioning of electrical and mechanical systems."
+},
+"pay": "USD 116,800–160,000/año en sedes TX listadas",
+"cond": {
+"es": "Viajes hasta 80%; compensación adicional según ficha.",
+"en": "Up to 80% travel; additional compensation per posting."
+},
+"posted": null,
+"url": "https://www.amazon.jobs/en/jobs/10477966/commissioning-engineer-amer-west-acx"
+},
+{
+"id": "5271504007",
+"grp": "P",
+"role": "ingenieria",
+"zone": "houston",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero sénior eléctrico y de controles",
+"en": "Senior Electrical and Controls Engineer"
+},
+"company": "Compu Dynamics Modular",
+"city": "Houston, TX",
+"req": {
+"es": "Ingeniería eléctrica o área afín y 10+ años comerciales, industriales o de misión crítica.",
+"en": "EE or related degree and 10+ years in commercial, industrial or mission-critical engineering."
+},
+"pay": "USD 135,000–200,000",
+"cond": {
+"es": "Viaje hasta 15%; reembolsos publicados para botas, herramientas y formación.",
+"en": "Up to 15% travel; posting lists boot, tool and tuition reimbursements."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/compudynamicsmodular/jobs/5271504007"
+},
+{
+"id": "5281845007",
+"grp": "P",
+"role": "estimacion",
+"zone": "houston",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Estimador sénior",
+"en": "Senior Estimator"
+},
+"company": "Compu Dynamics Modular",
+"city": "Houston, TX",
+"req": {
+"es": "10+ años de estimación industrial, mecánica o EPC. Se prefiere experiencia en data centers, distribución o modular.",
+"en": "10+ years in industrial, mechanical or EPC estimating. Data center, power distribution or modular experience preferred."
+},
+"pay": "USD 132,000–186,000/año",
+"cond": {
+"es": "Beneficios y reembolsos descritos en la convocatoria.",
+"en": "Benefits and reimbursements described in posting."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/compudynamicsmodular/jobs/5281845007"
+},
+{
+"id": "vLsIxyBtBc",
+"grp": "GENERAL",
+"role": "supervision",
+"zone": "houston",
+"sector": "comercial",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Capataz eléctrico (Foreman)",
+"es": "Capataz electricista",
 "en": "Electrical Foreman"
 },
 "company": "GMEA Services",
 "city": "Houston, TX",
 "req": {
-"es": "Licencia TDLR de oficial; 60+ h semanales; pago semanal",
-"en": "TDLR journeyman license; 60+ hours/week; weekly pay"
+"es": "Licencia TDLR de oficial vigente. Lectura de planos y NEC.",
+"en": "Active Texas TDLR Journeyman license. Blueprint reading and NEC knowledge."
 },
-"pay": {
-"es": "$40–60/h",
-"en": "$40–60/hr"
+"pay": "USD 40-60/h",
+"cond": null,
+"posted": null,
+"url": "https://gmeaservices.applytojob.com/apply/vLsIxyBtBc/Electrical-Foreman"
 },
-"url": "https://gmeaservices.applytojob.com/apply/vLsIxyBtBc/Electrical-Foreman",
-"sector": "comercial"
+{
+"id": "ogRwBvMuEa",
+"grp": "GENERAL",
+"role": "journeyman",
+"zone": "houston",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Oficial electricista",
+"en": "Journeyman Electrician"
+},
+"company": "GMEA Services",
+"city": "Houston, TX",
+"req": {
+"es": "Licencia TDLR de oficial vigente. Lectura de planos y NEC.",
+"en": "Active Texas TDLR Journeyman license. Blueprint reading and NEC knowledge."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://gmeaservices.applytojob.com/apply/ogRwBvMuEa/Journeyman-Electrician"
 },
 {
 "id": "kF71J8NTFc",
-"lvl": "supervision",
+"grp": "GENERAL",
+"role": "supervision",
 "zone": "houston",
+"sector": "comercial",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
@@ -233,61 +357,98 @@ var JOBS = /*OPP_DATA*/[
 "company": "GMEA Services",
 "city": "Houston, TX",
 "req": {
-"es": "7+ años en electricidad comercial o industrial, 3+ en supervisión; licencia de oficial o maestro (o equivalente); OSHA 30 o disposición a obtenerla; licencia de conducir; posibles noches o fines de semana",
-"en": "7+ years commercial/industrial electrical, 3+ supervisory; journeyman or master license (or equivalent); OSHA 30 or willingness to obtain; driver's license; possible evenings or weekends"
+"es": "7+ años comerciales o industriales, 3+ en supervisión; licencia de conducir.",
+"en": "7+ years of commercial or industrial electrical work, 3+ in supervision; driver’s license."
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/kF71J8NTFc/Electrical-Superintendent",
-"sector": "comercial"
-},
-{
-"id": "ogRwBvMuEa",
-"lvl": "journeyman",
-"zone": "houston",
-"status": "radar",
-"new": false,
-"verified": "2026-12-08",
-"checked": "2026-12-08",
-"title": {
-"es": "Electricista journeyman (oficial)",
-"en": "Journeyman Electrician"
-},
-"company": "GMEA Services",
-"city": "Houston, TX",
-"req": {
-"es": "Licencia TDLR de oficial; candidatos locales; 60+ h semanales; sin viático de viaje",
-"en": "TDLR journeyman license; local candidates; 60+ hours/week; no travel per diem"
-},
-"pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/ogRwBvMuEa/Journeyman-Electrician",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://gmeaservices.applytojob.com/apply/kF71J8NTFc/Electrical-Superintendent"
 },
 {
 "id": "tz4w9ULn9E",
-"lvl": "journeyman",
+"grp": "GENERAL",
+"role": "journeyman",
 "zone": "houston",
+"sector": "comercial",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Electricista journeyman (oficial)",
+"es": "Oficial electricista",
 "en": "Journeyman Electrician"
 },
 "company": "GMEA Services",
 "city": "Katy, TX",
 "req": {
-"es": "Licencia TDLR de oficial; lectura de planos y NEC; 60+ h semanales; pago semanal",
-"en": "TDLR journeyman license; blueprint reading and NEC; 60+ hours/week; weekly pay"
+"es": "Licencia TDLR de oficial vigente. Lectura de planos y NEC.",
+"en": "Active Texas TDLR Journeyman license. Blueprint reading and NEC knowledge."
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/tz4w9ULn9E/Journeyman-Electrician",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://gmeaservices.applytojob.com/apply/tz4w9ULn9E/Journeyman-Electrician"
+},
+{
+"id": "uttnKC8Iom",
+"grp": "F",
+"role": "aprendiz",
+"zone": "houston",
+"sector": "afin",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Electrical Apprentice"
+},
+"company": "Hays Electrical Services",
+"city": "Houston, TX",
+"req": {
+"es": "TDLR vigente y OSHA 10; dos años comerciales preferidos.",
+"en": "Current TDLR credential and OSHA 10; two commercial years preferred."
+},
+"pay": "USD 18–37/h (Aprendiz / apprentice)",
+"cond": {
+"es": "Horas extra disponibles; cuantía por confirmar.",
+"en": "Overtime available; hours unpublished."
+},
+"posted": null,
+"url": "https://hayselectricalservices.applytojob.com/apply/uttnKC8Iom/Electrical-Apprentice"
+},
+{
+"id": "R0141581",
+"grp": "P",
+"role": "tecnico",
+"zone": "houston",
+"sector": "afin",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Técnico de servicio de campo, clase C",
+"en": "Field Service Technician Class C"
+},
+"company": "Hitachi Energy",
+"city": "Houston, TX",
+"req": {
+"es": "Diploma o GED y dos años de experiencia profesional; verificar disponibilidad de campo.",
+"en": "High school diploma/GED and two years of professional experience; verify field availability."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://careers.hitachi.com/field-service-technician-class-c/job/R0141581"
 },
 {
 "id": "MwvG6ziYVz",
-"lvl": "aprendiz",
+"grp": "GENERAL",
+"role": "aprendiz",
 "zone": "houston",
+"sector": "comercial",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
@@ -299,83 +460,20 @@ var JOBS = /*OPP_DATA*/[
 "company": "KenMor Electric",
 "city": "Houston, TX",
 "req": {
-"es": "Licencia de aprendiz de Texas; certificación B.A.T. vigente o pendiente (niveles 1–8); licencia de conducir; aprendiz inscrito en la escuela o 8+ años de experiencia de campo",
-"en": "Texas apprentice license; current or pending B.A.T. certification (levels 1–8); driver's license; enrolled apprentice or 8+ years of field experience"
+"es": "Inscripción escolar como aprendiz indenturado o al menos ocho años de experiencia de campo. Licencia de conducir.",
+"en": "Indentured apprentice attending school or at least eight years of field experience. Driver’s license."
 },
 "pay": null,
-"url": "https://kenmor.applytojob.com/apply/MwvG6ziYVz/Apprentice-Electrician",
-"sector": "comercial"
-},
-{
-"id": "BaQVocHths",
-"lvl": "supervision",
-"zone": "houston",
-"status": "radar",
-"new": false,
-"verified": "2026-12-08",
-"checked": "2026-12-08",
-"title": {
-"es": "Capataz eléctrico (Foreman)",
-"en": "Electrical Foreman"
-},
-"company": "KenMor Electric",
-"city": "Houston, TX",
-"req": {
-"es": "5 años de experiencia pertinente o combinación equivalente de estudios y experiencia; debe poder viajar y trabajar periodos largos fuera de la zona",
-"en": "5 years relevant experience or equivalent education/experience; must be able to travel and work extended periods away from the area"
-},
-"pay": null,
-"url": "https://kenmor.applytojob.com/apply/BaQVocHths/Electrical-Foreman",
-"sector": "comercial"
-},
-{
-"id": "RMFWPbHIhQ",
-"lvl": "supervision",
-"zone": "houston",
-"status": "radar",
-"new": false,
-"verified": "2026-12-08",
-"checked": "2026-12-08",
-"title": {
-"es": "Superintendente eléctrico",
-"en": "Electrical Superintendent"
-},
-"company": "KenMor Electric",
-"city": "Houston, TX",
-"req": {
-"es": "5+ años en supervisión eléctrica; diploma o equivalente; preferido: licencia de oficial o maestro y OSHA 30",
-"en": "5+ years in electrical supervision; diploma or equivalent; preferred: journeyman or master license and OSHA 30"
-},
-"pay": null,
-"url": "https://kenmor.applytojob.com/apply/RMFWPbHIhQ/Electrical-Superintendent",
-"sector": "comercial"
-},
-{
-"id": "0zHSlask7P",
-"lvl": "journeyman",
-"zone": "houston",
-"status": "radar",
-"new": false,
-"verified": "2026-12-08",
-"checked": "2026-12-08",
-"title": {
-"es": "Electricista journeyman (oficial)",
-"en": "Journeyman Electrician"
-},
-"company": "KenMor Electric",
-"city": "Houston, TX",
-"req": {
-"es": "Licencia de oficial de Texas y licencia de conducir; 4 años comerciales preferidos",
-"en": "Texas journeyman and driver's licenses; 4 years commercial experience preferred"
-},
-"pay": null,
-"url": "https://kenmor.applytojob.com/apply/0zHSlask7P/Journeyman-Electrician",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://kenmor.applytojob.com/apply/MwvG6ziYVz/Apprentice-Electrician"
 },
 {
 "id": "ZLxCaM3jzd",
-"lvl": "otros",
+"grp": "GENERAL",
+"role": "estimacion",
 "zone": "houston",
+"sector": "comercial",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
@@ -387,17 +485,95 @@ var JOBS = /*OPP_DATA*/[
 "company": "KenMor Electric",
 "city": "Houston, TX",
 "req": {
-"es": "Grado pertinente y 5+ años en estimación eléctrica o gestión de construcción",
-"en": "Relevant bachelor's degree and 5+ years in electrical estimating or construction management"
+"es": "Cinco años o más de estimación eléctrica o gestión de obra.",
+"en": "Five or more years of electrical estimating or construction management."
 },
 "pay": null,
-"url": "https://kenmor.applytojob.com/apply/ZLxCaM3jzd/Estimator-Electrical",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://kenmor.applytojob.com/apply/ZLxCaM3jzd/Estimator-Electrical"
+},
+{
+"id": "BaQVocHths",
+"grp": "GENERAL",
+"role": "supervision",
+"zone": "houston",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Capataz electricista",
+"en": "Electrical Foreman"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "Cinco años afines o combinación equivalente de formación y experiencia.",
+"en": "Five years of relevant experience or an equivalent combination of education and experience."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://kenmor.applytojob.com/apply/BaQVocHths/Electrical-Foreman"
+},
+{
+"id": "0zHSlask7P",
+"grp": "GENERAL",
+"role": "journeyman",
+"zone": "houston",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Oficial electricista",
+"en": "Journeyman Electrician"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "Licencia de conducir vigente.",
+"en": "Valid driver’s license."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://kenmor.applytojob.com/apply/0zHSlask7P/Journeyman-Electrician"
+},
+{
+"id": "RMFWPbHIhQ",
+"grp": "GENERAL",
+"role": "supervision",
+"zone": "houston",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Superintendente eléctrico",
+"en": "Electrical Superintendent"
+},
+"company": "KenMor Electric",
+"city": "Houston, TX",
+"req": {
+"es": "Cinco años o más en supervisión eléctrica; experiencia en proyectos comerciales grandes.",
+"en": "Five or more years of electrical supervision; large commercial project experience."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://kenmor.applytojob.com/apply/RMFWPbHIhQ/Electrical-Superintendent"
 },
 {
 "id": "oEsGNGA6ZW",
-"lvl": "aprendiz",
+"grp": "GENERAL",
+"role": "aprendiz",
 "zone": "houston",
+"sector": "comercial",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
@@ -409,246 +585,569 @@ var JOBS = /*OPP_DATA*/[
 "company": "Lane Valente Industries",
 "city": "Houston, TX",
 "req": {
-"es": "Certificación estatal aplicable; licencia de conducir, transporte y herramientas básicas",
-"en": "Applicable state certification; driver's license, transportation and basic tools"
+"es": "Certificación estatal cuando aplique; licencia de conducir, transporte y herramientas básicas.",
+"en": "Applicable state certification; driver’s license, transportation and basic tools."
 },
 "pay": null,
-"url": "https://lanevalenteindustries.applytojob.com/apply/oEsGNGA6ZW/Electrician-Apprentice",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://lanevalenteindustries.applytojob.com/apply/oEsGNGA6ZW/Electrician-Apprentice"
 },
 {
-"id": "5489066008",
-"lvl": "otros",
+"id": "4530801009",
+"grp": "P",
+"role": "ingenieria",
 "zone": "houston",
-"status": "person",
-"new": true,
-"verified": "2026-12-08",
-"checked": "2026-12-08",
-"title": {
-"es": "Técnico avanzado de servicio solar (O&M)",
-"en": "Advanced Solar Service Technician (O&M)"
-},
-"company": "Pearce Services",
-"city": "Houston, TX",
-"req": {
-"es": "Vivir a unas 50 millas de Houston y licencia de conducir; se prefieren 2 años en O&M solar comercial; viaje hasta 25 %",
-"en": "Live within ~50 miles of Houston and driver's license; 2 years of commercial solar O&M preferred; up to 25% travel"
-},
-"pay": {
-"es": "$30–42/h",
-"en": "$30–42/hr"
-},
-"url": "https://job-boards.greenhouse.io/pearceservices/jobs/5489066008",
-"sector": "solar"
-},
-{
-"id": "2026-1750",
-"lvl": "aprendiz",
-"zone": "houston",
+"sector": "dc",
 "status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Aprendiz avanzado / ayudante eléctrico",
-"en": "Advanced Electrical Apprentice / Helper"
+"es": "Ingeniero de programas",
+"en": "Program Engineer"
 },
-"company": "Posillico Civil",
-"city": "Houston, TX",
+"company": "ON.energy",
+"city": "Houston, TX y otras sedes",
 "req": {
-"es": "Al menos 4 años de experiencia eléctrica; licencia de aprendiz activa; OSHA 10 mínimo",
-"en": "At least 4 years of electrical experience; active apprentice license; OSHA 10 minimum"
+"es": "Título en ingeniería eléctrica, mecánica o sistemas de potencia; 10+ años de desarrollo de hardware, 3+ liderando.",
+"en": "Electrical, mechanical or power systems degree; 10+ years of hardware development including 3+ as technical lead."
 },
 "pay": null,
-"url": "https://careers-posillicoinc.icims.com/jobs/1750/electrical-apprentice---helper/job?apply=yes&mode=apply",
-"sector": "industrial"
+"cond": {
+"es": "Viajes hasta 25%.",
+"en": "Up to 25% travel."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/onenergy/jobs/4530801009"
 },
 {
-"id": "uttnKC8Iom",
-"lvl": "aprendiz",
+"id": "4432566009",
+"grp": "P",
+"role": "tecnico",
 "zone": "houston",
-"status": "form",
+"sector": "dc",
+"status": "radar",
 "new": true,
-"verified": "",
+"verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Aprendiz eléctrico",
-"en": "Electrical Apprentice"
+"es": "Técnico de servicio de campo III",
+"en": "Field Service Technician III"
 },
-"company": "Hays Electrical Services",
+"company": "ON.energy",
 "city": "Houston, TX",
 "req": {
-"es": "Licencia TDLR vigente y OSHA 10; se prefieren 2 años comerciales; horas extra disponibles",
-"en": "Current TDLR license and OSHA 10; 2 years of commercial experience preferred; overtime available"
-},
-"pay": {
-"es": "$18–37/h (banda de aprendiz)",
-"en": "$18–37/hr (apprentice band)"
-},
-"url": "https://hayselectricalservices.applytojob.com/apply/uttnKC8Iom/Electrical-Apprentice",
-"sector": "comercial"
-},
-{
-"id": "PCtW2ohm0E",
-"lvl": "aprendiz",
-"zone": "houston",
-"status": "form",
-"new": true,
-"verified": "",
-"checked": "2026-12-08",
-"title": {
-"es": "Trabajador eléctrico de nivel inicial",
-"en": "Entry-Level Electrical Worker"
-},
-"company": "Power Plus",
-"city": "Houston, TX",
-"req": {
-"es": "Energía temporal y generadores; trabajo al aire libre, viajes frecuentes y horas extra; se prefieren 2 años y licencia comercial A/B (CDL)",
-"en": "Temporary power and generators; outdoor work, frequent travel and overtime; 2 years and Class A/B CDL preferred"
-},
-"pay": {
-"es": "$21–23/h",
-"en": "$21–23/hr"
-},
-"url": "https://powerplus.applytojob.com/apply/PCtW2ohm0E/Entry-Level-Electrical-Worker",
-"sector": "industrial"
-},
-{
-"id": "sbwhEoSuJQ",
-"lvl": "aprendiz",
-"zone": "houston",
-"status": "form",
-"new": true,
-"verified": "",
-"checked": "2026-12-08",
-"title": {
-"es": "Aprendiz electricista",
-"en": "Apprentice Electrician"
-},
-"company": "GMEA Services",
-"city": "Katy, TX",
-"req": {
-"es": "Mínimo 2 años comerciales o industriales; candidatos locales; no ofrece per diem",
-"en": "At least 2 years commercial or industrial; local candidates; no per diem"
+"es": "2+ años en mantenimiento eléctrico, commissioning, almacenamiento, renovables o instalaciones críticas. Licencia de conducir. Poder obtener CPR, OSHA 10/30 y NFPA 70E.",
+"en": "2+ years in electrical maintenance, commissioning, storage, renewables or critical infrastructure. Driver's license. Able to obtain CPR, OSHA 10/30 and NFPA 70E."
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/sbwhEoSuJQ/Apprentice-Electrician",
-"sector": "comercial"
+"cond": {
+"es": "Viajes locales entre sedes y atención ocasional fuera de horario.",
+"en": "Local travel between sites and occasional after-hours response."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/onenergy/jobs/4432566009"
 },
 {
-"id": "4472597009",
-"lvl": "supervision",
-"zone": "dfw",
+"id": "5489066008",
+"grp": "GENERAL",
+"role": "tecnico",
+"zone": "houston",
+"sector": "energia",
+"status": "person",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Técnico avanzado de servicio solar (O&M)",
+"en": "Advanced Solar Field Service Technician (Operations and Maintenance)"
+},
+"company": "Pearce Services",
+"city": "Houston, TX",
+"req": {
+"es": "Residir dentro de unas 50 millas de Houston y licencia de conducir vigente.",
+"en": "Live within approximately 50 miles of Houston; valid driver’s license."
+},
+"pay": "USD 30-42/h",
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/pearceservices/jobs/5489066008"
+},
+{
+"id": "2026-1750",
+"grp": "GENERAL",
+"role": "aprendiz",
+"zone": "houston",
+"sector": "comercial",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Capataz eléctrico (Foreman)",
+"es": "Aprendiz electricista avanzado / ayudante",
+"en": "Electrical Apprentice / Helper"
+},
+"company": "Posillico Civil",
+"city": "Houston, TX",
+"req": {
+"es": "Al menos cuatro años de experiencia eléctrica y mantener activa la licencia de aprendiz.",
+"en": "At least four years of electrical experience and maintain an active apprentice license."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://careers-posillicoinc.icims.com/jobs/1750/electrical-apprentice---helper/job?in_iframe=1"
+},
+{
+"id": "PCtW2ohm0E",
+"grp": "GENERAL",
+"role": "aprendiz",
+"zone": "houston",
+"sector": "energia",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Trabajador eléctrico de nivel inicial",
+"en": "Entry Level Electrical Worker"
+},
+"company": "Power Plus",
+"city": "Houston, TX",
+"req": {
+"es": "Trabajo exterior; viajes frecuentes y disponibilidad para horas extra.",
+"en": "Outdoor work; frequent travel and availability for overtime."
+},
+"pay": "USD 21-23/h",
+"cond": null,
+"posted": null,
+"url": "https://powerplus.applytojob.com/apply/PCtW2ohm0E/Entry-Level-Electrical-Worker"
+},
+{
+"id": "47616",
+"grp": "GENERAL",
+"role": "aprendiz",
+"zone": "houston",
+"sector": "comercial",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz electricista – Texas City",
+"en": "Electrical Apprentice – Texas City"
+},
+"company": "Rabalais Constructors",
+"city": "Texas City, TX (según título / per job title)",
+"req": {
+"es": "Licencia de aprendiz Texas, transporte propio, herramientas de mano e inglés escrito y hablado.",
+"en": "Texas electrical apprentice license, own transportation and hand tools; able to read, write and understand English."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://careers-emcorgroup.icims.com/jobs/47616/electrical-apprentice--texas-city/job"
+},
+{
+"id": "4472597009",
+"grp": "GENERAL",
+"role": "supervision",
+"zone": "dfw",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Capataz electricista",
 "en": "Electrical Foreman"
 },
 "company": "DP Electric",
 "city": "Dallas–Fort Worth, TX",
 "req": {
-"es": "Licencia TDLR de oficial o superior (maestro preferida); 8 años comerciales con liderazgo; OSHA 30; diploma o GED; licencia de conducir; sin per diem",
-"en": "TDLR journeyman or higher (master preferred); 8 years commercial with leadership; OSHA 30; diploma or GED; driver's license; no per diem"
+"es": "Ocho años en electricidad comercial con liderazgo; licencia de conducir y diploma o GED.",
+"en": "Eight years of commercial electrical construction including leadership; driver’s license and high school diploma or GED."
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4472597009",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4472597009"
 },
 {
-"id": "MUVKFm3WPN",
-"lvl": "journeyman",
+"id": "4726456006",
+"grp": "P",
+"role": "commissioning",
 "zone": "dfw",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero de puesta en servicio eléctrica",
+"en": "Electrical Commissioning Engineer (Hybrid)"
+},
+"company": "Decima International",
+"city": "Allen, TX",
+"req": {
+"es": "7–10 años de commissioning, 5+ en centros de datos y una prueba integrada; título afín o experiencia equivalente.",
+"en": "7–10 years of commissioning, 5+ in data centers and one integrated systems test; related degree or equivalent experience."
+},
+"pay": null,
+"cond": {
+"es": "Viaje 50–75%; alojamiento y viáticos según política.",
+"en": "50–75% travel; lodging and per diem per policy."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/decimainternational/jobs/4726456006"
+},
+{
+"id": "4726473006",
+"grp": "P",
+"role": "commissioning",
+"zone": "dfw",
+"sector": "dc",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Electricista journeyman (oficial)",
+"es": "Técnico de puesta en servicio eléctrica",
+"en": "Electrical Commissioning Technician (Hybrid)"
+},
+"company": "Decima International",
+"city": "Allen, TX",
+"req": {
+"es": "5+ años de commissioning; 2–3 en data centers. Oficial, NETA o equivalente preferidos.",
+"en": "5+ commissioning years; 2–3 in data centers. Journeyman, NETA or equivalent preferred."
+},
+"pay": null,
+"cond": {
+"es": "Viaje 50–75%; alojamiento y viáticos según política.",
+"en": "50–75% travel; lodging and per diem per policy."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/decimainternational/jobs/4726473006"
+},
+{
+"id": "MUVKFm3WPN",
+"grp": "GENERAL",
+"role": "journeyman",
+"zone": "dfw",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Oficial electricista",
 "en": "Journeyman Electrician"
 },
 "company": "GMEA Services",
 "city": "Dallas, TX",
 "req": {
-"es": "Licencia TDLR de oficial; lectura de planos y NEC",
-"en": "TDLR journeyman license; blueprint reading and NEC"
+"es": "Licencia TDLR de oficial vigente. Lectura de planos y NEC.",
+"en": "Active Texas TDLR Journeyman license. Blueprint reading and NEC knowledge."
 },
 "pay": null,
-"url": "https://gmeaservices.applytojob.com/apply/MUVKFm3WPN/Journeyman-Electrician",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://gmeaservices.applytojob.com/apply/MUVKFm3WPN/Journeyman-Electrician"
 },
 {
-"id": "4726473006",
-"lvl": "otros",
+"id": "5274575007",
+"grp": "P",
+"role": "gestion",
 "zone": "dfw",
+"sector": "dc",
 "status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Técnico de puesta en servicio eléctrica (centros de datos)",
-"en": "Electrical Commissioning Technician (Data Centers)"
+"es": "Gerente sénior de construcción de centros de datos",
+"en": "Senior Project Manager – Construction Data Centers"
 },
-"company": "Decima International",
-"city": "Allen, TX",
+"company": "Lincoln Property Company",
+"city": "Dallas, TX",
 "req": {
-"es": "5 años en puesta en servicio, 2–3 en centros de datos; se prefiere licencia de oficial o NETA; viaje 50–75 %",
-"en": "5 years of commissioning, 2–3 in data centers; journeyman license or NETA preferred; 50–75% travel"
+"es": "Título afín y 8+ años de gestión de construcción. Experiencia en nueva construcción de data centers.",
+"en": "Related degree and 8+ years of construction project management. Ground-up data center experience."
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/decimainternational/jobs/4726473006",
-"sector": "dc"
+"cond": {
+"es": "Viajes frecuentes a propiedades y obras.",
+"en": "Frequent travel to properties and job sites."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/lincoln/jobs/5274575007"
 },
 {
-"id": "389",
-"lvl": "aprendiz",
+"id": "4303533009",
+"grp": "F",
+"role": "journeyman",
 "zone": "dfw",
+"sector": "dc",
 "status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Aprendiz electricista",
-"en": "Apprentice Electrician"
+"es": "Oficial electricista",
+"en": "Journeyman Electrician"
 },
-"company": "Walker Engineering",
-"city": "Irving, TX",
+"company": "Loenbro",
+"city": "Dallas / Red Oak, TX",
 "req": {
-"es": "Licencia TDLR de aprendiz; sin experiencia mínima (prefieren aprendices con experiencia); se prefiere diploma o GED",
-"en": "TDLR apprentice license; no minimum experience (experienced apprentices preferred); diploma or GED preferred"
+"es": "Licencia de oficial, aprendizaje completado y 7+ años comerciales o industriales.",
+"en": "Journeyman license, completed apprenticeship and 7+ years of commercial or industrial work."
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=389",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/loenbro/jobs/4303533009"
+},
+{
+"id": "gQ4qi42ga6",
+"grp": "P",
+"role": "gestion",
+"zone": "dfw",
+"sector": "afin",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Gerente de proyecto eléctrico",
+"en": "Electrical Project Manager"
+},
+"company": "MMR Group",
+"city": "Dallas, TX",
+"req": {
+"es": "Experiencia en gestión de construcción eléctrica; consultar los requisitos de formación de la ficha.",
+"en": "Electrical construction management experience; consult the posting for education requirements."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://mmrgroup.applytojob.com/apply/gQ4qi42ga6/Electrical-Project-Manager"
+},
+{
+"id": "4509762009",
+"grp": "P",
+"role": "commissioning",
+"zone": "dfw",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Especialista en pruebas eléctricas y puesta en servicio",
+"en": "Electrical Testing & Commissioning Specialist"
+},
+"company": "Moonshot",
+"city": "Lewisville, TX",
+"req": {
+"es": "Diploma o equivalente; normalmente 3–5 años en pruebas, servicio o distribución. Formación técnica preferida.",
+"en": "High school or equivalent; typically 3–5 years in testing, field service or distribution. Technical training preferred."
+},
+"pay": null,
+"cond": {
+"es": "Viajes y horario flexible según asignación.",
+"en": "Travel and flexible hours as assigned."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/moonshot/jobs/4509762009"
+},
+{
+"id": "5504151008",
+"grp": "P",
+"role": "ingenieria",
+"zone": "dfw",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero electricista licenciado de centros de datos",
+"en": "Licensed Electrical Engineer – Data Centers"
+},
+"company": "Olsson",
+"city": "Dallas / Fort Worth, TX y otras sedes",
+"req": {
+"es": "Ingeniería eléctrica, licencia profesional y 4–6+ años de experiencia.",
+"en": "Electrical engineering degree, professional licensure and 4–6+ years of experience."
+},
+"pay": "USD 100,000–130,000 (banda anunciada / posted range)",
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/olsson/jobs/5504151008"
+},
+{
+"id": "4524417009",
+"grp": "P",
+"role": "ingenieria",
+"zone": "dfw",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Asistente de ingeniería eléctrica",
+"en": "Electrical Engineer Assistant"
+},
+"company": "Overwatch",
+"city": "Midlothian, TX",
+"req": {
+"es": "Título de ingeniería o experiencia equivalente; 2–3+ años en construcción a gran escala, con QA/QC, inspección o pruebas.",
+"en": "Engineering degree or comparable experience; 2–3+ years of large-scale work with QA/QC, inspections or testing."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/overwatchcareers/jobs/4524417009"
+},
+{
+"id": "4388500009",
+"grp": "P",
+"role": "ingenieria",
+"zone": "dfw",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero electricista de nivel intermedio",
+"en": "Mid-Level Electrical Engineer"
+},
+"company": "Strategic Mission Critical",
+"city": "Dallas, TX y otras sedes",
+"req": {
+"es": "Al menos 4 años de diseño eléctrico de instalaciones con Revit.",
+"en": "At least four years in facilities electrical design, including Revit."
+},
+"pay": "USD 90,000–225,000 (banda de publicación / posted range)",
+"cond": {
+"es": "Viajes 10–20%.",
+"en": "10–20% travel."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/strategicmissioncritical/jobs/4388500009"
+},
+{
+"id": "4519008009",
+"grp": "P",
+"role": "ingenieria",
+"zone": "dfw",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero de estudios de potencia",
+"en": "Mid-Level Power Studies Engineer"
+},
+"company": "Strategic Mission Critical",
+"city": "Dallas, TX / remoto y otras sedes",
+"req": {
+"es": "3–5 años de diseño eléctrico, con estudios de potencia en SKM.",
+"en": "3–5 years of electrical design including power studies in SKM."
+},
+"pay": "USD 100,000–250,000 (banda de publicación / posted range)",
+"cond": {
+"es": "Viajes normalmente inferiores a 5%.",
+"en": "Travel typically under 5%."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/strategicmissioncritical/jobs/4519008009"
 },
 {
 "id": "471",
-"lvl": "aprendiz",
+"grp": "F",
+"role": "aprendiz",
 "zone": "dfw",
+"sector": "afin",
 "status": "radar",
-"new": true,
+"new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Aprendiz electricista",
-"en": "Apprentice Electrician"
+"es": "Aprendiz electricista (Fort Worth)",
+"en": "Apprentice Electrician (FTW)"
 },
 "company": "Walker Engineering",
 "city": "Fort Worth, TX",
 "req": {
-"es": "Licencia TDLR de aprendiz; al menos 1 año en clasificación E2; se prefiere diploma o GED",
-"en": "TDLR apprentice license; at least 1 year at E2 classification; diploma or GED preferred"
+"es": "Texas Apprentice vigente y un año en clasificación E2.",
+"en": "Active Texas apprentice license and one year in E2 classification."
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=471",
-"sector": "comercial"
+"cond": null,
+"posted": null,
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/viewRequisition?cws=37&org=WP3X5Q&rid=471"
+},
+{
+"id": "389",
+"grp": "F",
+"role": "aprendiz",
+"zone": "dfw",
+"sector": "afin",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz electricista (DFW)",
+"en": "Apprentice Electrician (DFW)"
+},
+"company": "Walker Engineering",
+"city": "Irving, TX",
+"req": {
+"es": "Texas Apprentice vigente; la ficha consigna cero años como mínimo.",
+"en": "Active Texas apprentice license; posting lists zero years minimum."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/viewRequisition?cws=37&org=WP3X5Q&rid=389"
+},
+{
+"id": "5167556008",
+"grp": "P",
+"role": "ingenieria",
+"zone": "austin",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero electricista sénior de misión crítica",
+"en": "Senior Electrical Engineer – Mission Critical"
+},
+"company": "DLR Group",
+"city": "Austin / Dallas, TX y otras sedes",
+"req": {
+"es": "Título en ingeniería; 10+ años en diseño MEP y 5+ en diseño de data centers.",
+"en": "Engineering degree; 10+ years of MEP design and 5+ years designing data centers."
+},
+"pay": "USD 84,700–144,430 (banda de publicación / posted range)",
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/dlrgroup/jobs/5167556008"
 },
 {
 "id": "4506660009",
-"lvl": "aprendiz",
+"grp": "F",
+"role": "aprendiz",
 "zone": "austin",
+"sector": "afin",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
@@ -660,111 +1159,107 @@ var JOBS = /*OPP_DATA*/[
 "company": "DP Electric",
 "city": "Greater Austin Metro, TX",
 "req": {
-"es": "Licencia TDLR de aprendiz activa; diploma o GED; licencia de conducir y transporte; sin per diem ni pago de viaje",
-"en": "Active TDLR apprentice license; diploma or GED; driver's license and transportation; no per diem or travel pay"
+"es": "Texas Apprentice vigente, diploma/GED e inscripción o disposición a inscribirse; experiencia comercial desde nivel II.",
+"en": "Current Texas apprentice license, HS/GED and enrollment or willingness to enroll; commercial experience for Level II or above."
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4506660009",
-"sector": "comercial"
+"cond": {
+"es": "La ficha excluye viáticos y pago de viaje.",
+"en": "No per diem or travel pay."
 },
-{
-"id": "4509760009",
-"lvl": "journeyman",
-"zone": "austin",
-"status": "radar",
-"new": false,
-"verified": "2026-12-08",
-"checked": "2026-12-08",
-"title": {
-"es": "Electricista journeyman (oficial)",
-"en": "Journeyman Electrician"
-},
-"company": "DP Electric",
-"city": "Greater Austin Metro, TX",
-"req": {
-"es": "Licencia TDLR de oficial activa; diploma o GED; 4 años comerciales; licencia de conducir y transporte; sin per diem",
-"en": "Active TDLR journeyman license; diploma or GED; 4 years commercial; driver's license and transportation; no per diem"
-},
-"pay": null,
-"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4509760009",
-"sector": "comercial"
+"posted": null,
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4506660009"
 },
 {
 "id": "4444152009",
-"lvl": "supervision",
+"grp": "F",
+"role": "supervision",
 "zone": "austin",
+"sector": "afin",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Capataz eléctrico (Foreman)",
+"es": "Capataz electricista",
 "en": "Electrical Foreman"
 },
 "company": "DP Electric",
 "city": "Greater Austin Metro, TX",
 "req": {
-"es": "Licencia TDLR de oficial o superior (maestro preferida); 8 años comerciales con liderazgo; OSHA 30; diploma o GED; licencia de conducir; sin per diem",
-"en": "TDLR journeyman or higher (master preferred); 8 years commercial with leadership; OSHA 30; diploma or GED; driver's license; no per diem"
+"es": "Ocho años comerciales con liderazgo; TDLR de oficial o superior y OSHA 30.",
+"en": "Eight years of commercial work with leadership; TDLR journeyman or higher and OSHA 30."
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4444152009",
-"sector": "comercial"
+"cond": {
+"es": "La ficha excluye viáticos y pago de viaje.",
+"en": "No per diem or travel pay."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4444152009"
 },
 {
-"id": "FsDgFjQmgy",
-"lvl": "aprendiz",
+"id": "4509760009",
+"grp": "F",
+"role": "journeyman",
 "zone": "austin",
+"sector": "afin",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Aprendiz de prefabricación",
+"es": "Oficial electricista",
+"en": "Journeyman Electrician"
+},
+"company": "DP Electric",
+"city": "Greater Austin Metro, TX",
+"req": {
+"es": "Licencia Texas de oficial y cuatro años en instalación o mantenimiento comercial.",
+"en": "Texas journeyman license and four years of commercial installation or maintenance."
+},
+"pay": null,
+"cond": {
+"es": "La ficha excluye viáticos y pago de viaje.",
+"en": "No per diem or travel pay."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/dpelectric/jobs/4509760009"
+},
+{
+"id": "FsDgFjQmgy",
+"grp": "GENERAL",
+"role": "aprendiz",
+"zone": "austin",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz eléctrico de prefabricación",
 "en": "Electrical Apprentice Prefab"
 },
 "company": "Hays Electrical Services",
 "city": "San Marcos, TX",
 "req": {
-"es": "Licencia TDLR de aprendiz y OSHA 10; preferido: 6 meses de experiencia en prefabricación",
-"en": "TDLR apprentice license and OSHA 10; preferred: 6 months prefab experience"
-},
-"pay": {
-"es": "$18–21 (unidad por confirmar)",
-"en": "$18–21 (unit to be confirmed)"
-},
-"url": "https://hayselectricalservices.applytojob.com/apply/FsDgFjQmgy/Electrical-Apprentice-Prefab",
-"sector": "comercial"
-},
-{
-"id": "8910020002",
-"lvl": "journeyman",
-"zone": "austin",
-"status": "radar",
-"new": true,
-"verified": "2026-12-08",
-"checked": "2026-12-08",
-"title": {
-"es": "Electricista de células solares (turno de día)",
-"en": "Solar Cell Electrician (Day Shift)"
-},
-"company": "SpaceX",
-"city": "Bastrop, TX",
-"req": {
-"es": "3+ años como electricista con licencia en industria o manufactura; licencia de oficial o maestro",
-"en": "3+ years as a licensed electrician in industrial or manufacturing settings; journeyman or master license"
+"es": "Licencia de aprendiz TDLR y OSHA 10.",
+"en": "Texas Apprentice license and OSHA 10."
 },
 "pay": null,
-"url": "https://job-boards.greenhouse.io/spacex/jobs/8910020002",
-"sector": "industrial"
+"cond": null,
+"posted": null,
+"url": "https://hayselectricalservices.applytojob.com/apply/FsDgFjQmgy/Electrical-Apprentice-Prefab"
 },
 {
 "id": "asJSYiD3lG",
-"lvl": "aprendiz",
+"grp": "GENERAL",
+"role": "aprendiz",
 "zone": "austin",
-"status": "form",
-"new": true,
-"verified": "",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
 "es": "Aprendiz eléctrico",
@@ -773,138 +1268,393 @@ var JOBS = /*OPP_DATA*/[
 "company": "Hays Electrical Services",
 "city": "Austin, TX",
 "req": {
-"es": "Licencia TDLR vigente y OSHA 10; se prefieren 2 años comerciales; horas extra disponibles",
-"en": "Current TDLR license and OSHA 10; 2 years of commercial experience preferred; overtime available"
+"es": "Licencia TDLR vigente y OSHA 10. La ficha incluye bandas para aprendiz y oficial; el rango de esta ficha corresponde a aprendiz.",
+"en": "Current TDLR license and OSHA 10. The description lists apprentice and journeyman rates; the range shown here is for apprentices."
 },
-"pay": {
-"es": "$18–37/h (banda de aprendiz)",
-"en": "$18–37/hr (apprentice band)"
+"pay": "USD 18-37/h",
+"cond": null,
+"posted": null,
+"url": "https://hayselectricalservices.applytojob.com/apply/asJSYiD3lG/Electrical-Apprentice"
 },
-"url": "https://hayselectricalservices.applytojob.com/apply/asJSYiD3lG/Electrical-Apprentice",
-"sector": "comercial"
+{
+"id": "8910020002",
+"grp": "GENERAL",
+"role": "journeyman",
+"zone": "austin",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Electricista de células solares (turno diurno)",
+"en": "Electrician, Solar Cells (Starlink) - Day Shift"
+},
+"company": "SpaceX",
+"city": "Bastrop, TX",
+"req": {
+"es": "Tres años o más como electricista licenciado o certificado en un entorno industrial o de manufactura.",
+"en": "Three or more years as a licensed or certified electrician in an industrial or manufacturing setting."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/spacex/jobs/8910020002?gh_jid=8910020002&gh_src=madeforspace"
 },
 {
 "id": "472",
-"lvl": "aprendiz",
+"grp": "F",
+"role": "aprendiz",
 "zone": "austin",
+"sector": "afin",
 "status": "radar",
-"new": true,
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz electricista E2–E5",
+"en": "Apprentice Electrician E2–E5"
+},
+"company": "Walker Engineering",
+"city": "Austin, TX",
+"req": {
+"es": "Texas Apprentice vigente y un año en clasificación E2.",
+"en": "Active Texas apprentice license and one year in E2 classification."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/viewRequisition?cws=37&org=WP3X5Q&rid=472"
+},
+{
+"id": "RcrNWIolw5",
+"grp": "GENERAL",
+"role": "aprendiz",
+"zone": "amarillo",
+"sector": "comercial",
+"status": "radar",
+"new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
 "es": "Aprendiz electricista",
 "en": "Apprentice Electrician"
 },
-"company": "Walker Engineering",
-"city": "Austin, TX",
+"company": "GMEA Services",
+"city": "Amarillo, TX",
 "req": {
-"es": "Licencia TDLR de aprendiz; al menos 1 año en clasificación E2; se prefiere diploma o GED",
-"en": "TDLR apprentice license; at least 1 year at E2 classification; diploma or GED preferred"
+"es": "Conocimientos eléctricos básicos.",
+"en": "Basic electrical knowledge."
 },
-"pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=472",
-"sector": "comercial"
+"pay": "USD 18-27/h",
+"cond": null,
+"posted": null,
+"url": "https://gmeaservices.applytojob.com/apply/RcrNWIolw5/Apprentice-Electrician"
 },
 {
 "id": "xYahClfLBy",
-"lvl": "supervision",
+"grp": "GENERAL",
+"role": "supervision",
 "zone": "amarillo",
+"sector": "comercial",
 "status": "radar",
 "new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Capataz eléctrico (Foreman)",
+"es": "Capataz electricista",
 "en": "Electrical Foreman"
 },
 "company": "GMEA Services",
 "city": "Amarillo, TX",
 "req": {
-"es": "Licencia TDLR de oficial vigente; planos y NEC; OSHA 10/30 preferida; 60+ h semanales; pago semanal",
-"en": "Current TDLR journeyman license; blueprints and NEC; OSHA 10/30 preferred; 60+ hours/week; weekly pay"
+"es": "Licencia TDLR de oficial vigente. Lectura de planos y NEC.",
+"en": "Active Texas TDLR Journeyman license. Blueprint reading and NEC knowledge."
 },
-"pay": {
-"es": "$40–60/h",
-"en": "$40–60/hr"
-},
-"url": "https://gmeaservices.applytojob.com/apply/xYahClfLBy/Electrical-Foreman",
-"sector": "comercial"
+"pay": "USD 40-60/h",
+"cond": null,
+"posted": null,
+"url": "https://gmeaservices.applytojob.com/apply/xYahClfLBy/Electrical-Foreman"
 },
 {
-"id": "RcrNWIolw5",
-"lvl": "aprendiz",
+"id": "4429458009",
+"grp": "P",
+"role": "tecnico",
 "zone": "amarillo",
+"sector": "dc",
 "status": "radar",
-"new": false,
+"new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Aprendiz electricista",
-"en": "Apprentice Electrician"
+"es": "Técnico I de preparación del sitio",
+"en": "Site Readiness Technician I – Data Center Energy Storage & Power Systems"
 },
-"company": "GMEA Services",
+"company": "ON.energy",
 "city": "Amarillo, TX",
 "req": {
-"es": "Conocimientos eléctricos básicos; OSHA 10 y licencia de conducir preferidas; disposición para viajar; horas extra disponibles",
-"en": "Basic electrical knowledge; OSHA 10 and driver's license preferred; willing to travel; overtime available"
+"es": "El formulario solicita detallar 3+ años en generación, energía solar, baterías, alta tensión o ámbitos afines.",
+"en": "Application asks for detail on 3+ years in generation, solar, storage, high voltage or related fields."
 },
-"pay": {
-"es": "$18–27/h",
-"en": "$18–27/hr"
+"pay": null,
+"cond": {
+"es": "Tiempo completo por hora, con overtime y per diem. Viajes hasta aproximadamente 80%. Tarifas no publicadas.",
+"en": "Full-time hourly with overtime and per diem. Travel up to approximately 80%. Rates unpublished."
 },
-"url": "https://gmeaservices.applytojob.com/apply/RcrNWIolw5/Apprentice-Electrician",
-"sector": "comercial"
+"posted": null,
+"url": "https://job-boards.greenhouse.io/onenergy/jobs/4429458009"
 },
 {
-"id": "390",
-"lvl": "aprendiz",
-"zone": "otras",
+"id": "4524070009",
+"grp": "P",
+"role": "gestion",
+"zone": "amarillo",
+"sector": "dc",
 "status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Aprendiz electricista",
-"en": "Apprentice Electrician"
+"es": "Gerente de commissioning representante del propietario",
+"en": "Commissioning Owner's Rep Project Manager"
 },
-"company": "Walker Engineering",
-"city": "San Antonio, TX",
+"company": "Overwatch Mission Critical",
+"city": "Amarillo, TX",
 "req": {
-"es": "Licencia TDLR de aprendiz; al menos 1 año en clasificación E2; se prefiere diploma o GED",
-"en": "TDLR apprentice license; at least 1 year at E2 classification; diploma or GED preferred"
+"es": "7+ años en instalaciones críticas, commissioning o sistemas MEP críticos.",
+"en": "7+ years in mission-critical construction, commissioning, or mission-critical MEP."
 },
 "pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=390",
-"sector": "comercial"
+"cond": {
+"es": "Tiempo completo presencial en obra.",
+"en": "Full-time on site."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/overwatchcareers/jobs/4524070009"
 },
 {
-"id": "51545",
-"lvl": "aprendiz",
+"id": "10397395",
+"grp": "P",
+"role": "tecnico",
 "zone": "otras",
+"sector": "dc",
 "status": "radar",
 "new": true,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
-"es": "Aprendiz electricista de servicio",
-"en": "Service Electrician Apprentice"
+"es": "Técnico de operaciones de ingeniería",
+"en": "Engineering Operations Technician"
 },
-"company": "Rabalais Constructors",
-"city": "Corpus Christi, TX",
+"company": "Amazon AWS",
+"city": "Andrews / Pecos, TX y otras sedes",
 "req": {
-"es": "Licencia de aprendiz válida; transporte propio; disponibilidad noches, fines de semana y festivos; se prefiere OSHA 10",
-"en": "Valid apprentice license; reliable transportation; available nights, weekends and holidays; OSHA 10 preferred"
+"es": "Un año de experiencia eléctrica o mecánica; experiencia en data centers preferida.",
+"en": "One year of electrical or mechanical work; data center experience preferred."
+},
+"pay": "USD 32.88–57.50/h en Andrews/Pecos",
+"cond": {
+"es": "Viaje o traslado entre centros según necesidad.",
+"en": "Travel or commuting between facilities as needed."
+},
+"posted": "2026-04-20",
+"url": "https://www.amazon.jobs/en/jobs/10397395/engineering-operations-technician"
+},
+{
+"id": "4449864009",
+"grp": "P",
+"role": "gestion",
+"zone": "otras",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Gerente de construcción",
+"en": "Construction Project Manager"
+},
+"company": "Critical Facility Group",
+"city": "Midland–Odessa, TX",
+"req": {
+"es": "5+ años gestionando obras complejas. Título afín o experiencia equivalente.",
+"en": "5+ years managing complex construction. Related degree or equivalent experience."
 },
 "pay": null,
-"url": "https://careers-emcorgroup.icims.com/jobs/51545/rabalais-constructors%2C-llc/job?apply=yes&mode=apply",
-"sector": "comercial"
+"cond": {
+"es": "Presencial a tiempo completo.",
+"en": "Full-time on site."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/criticalfacilitygroup/jobs/4449864009"
+},
+{
+"id": "4690952006",
+"grp": "P",
+"role": "estimacion",
+"zone": "otras",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Estimador sénior de preconstrucción",
+"en": "Senior Project Estimator (Data Center Preconstruction)"
+},
+"company": "Decima International",
+"city": "Corsicana o Sweetwater, TX",
+"req": {
+"es": "12+ años en estimación o costos de construcción. Título afín. Conocimientos de infraestructura eléctrica crítica.",
+"en": "12+ years in construction estimating or cost. Related degree. Knowledge of critical electrical infrastructure."
+},
+"pay": null,
+"cond": {
+"es": "Presencial. Un único ID con dos sedes.",
+"en": "On site. One ID for two locations."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/decimainternational/jobs/4690952006"
+},
+{
+"id": "4512092009",
+"grp": "P",
+"role": "gestion",
+"zone": "otras",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Director de proyectos eléctricos",
+"en": "Project Executive (Electrical)"
+},
+"company": "Loenbro",
+"city": "Afton, TX",
+"req": {
+"es": "10+ años en construcción comercial o industrial y 7+ en gestión de construcción eléctrica. Experiencia en alcances eléctricos de USD 50 M o más.",
+"en": "10+ years in commercial or industrial construction and 7+ managing electrical construction. Experience with electrical scopes of USD 50M or more."
+},
+"pay": null,
+"cond": {
+"es": "Campus de data centers de 100+ MW. Cliente sin identificar.",
+"en": "100+ MW data center campuses. Client unnamed."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/loenbro/jobs/4512092009"
+},
+{
+"id": "4392283009",
+"grp": "F",
+"role": "supervision",
+"zone": "otras",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Capataz general eléctrico",
+"en": "Electrical General Foreman"
+},
+"company": "Loenbro",
+"city": "Afton, TX",
+"req": {
+"es": "Experiencia dirigiendo equipos con tres o más capataces en data centers.",
+"en": "Experience supervising crews with three or more foremen on data center projects."
+},
+"pay": null,
+"cond": {
+"es": "Instalación eléctrica en obra crítica. Salario y jornada no publicados.",
+"en": "Electrical installation on mission-critical site. Pay and workweek unpublished."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/loenbro/jobs/4392283009"
+},
+{
+"id": "qejwNfzCWJ",
+"grp": "P",
+"role": "hse",
+"zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Técnico de seguridad eléctrica HSE",
+"en": "Electrical HSE Technician"
+},
+"company": "MMR Group",
+"city": "Abilene, TX",
+"req": {
+"es": "OSHA 30, diploma o equivalente y 3–5 años en HSE eléctrico.",
+"en": "OSHA 30, high school or equivalent and 3–5 years in electrical HSE."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://mmrgroup.applytojob.com/apply/qejwNfzCWJ/Electrical-HSE-Technician-Abilene-TX"
+},
+{
+"id": "iicFDYiprO",
+"grp": "P",
+"role": "gestion",
+"zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Coordinador de capacitación eléctrica",
+"en": "Project Training Coordinator (Electrical Journeyman/Foreman)"
+},
+"company": "MMR Group",
+"city": "Abilene, TX",
+"req": {
+"es": "Perfil de oficio a nivel oficial o capataz; revisar requisitos de instrucción.",
+"en": "Journey-level or foreman electrical background; consult training requirements."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://mmrgroup.applytojob.com/apply/iicFDYiprO/Project-Training-Coordinator-Electrical-JourneymanForeman"
+},
+{
+"id": "ez4oOTnOhm",
+"grp": "P",
+"role": "gestion",
+"zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Subgerente de proyecto de instrumentación y electricidad",
+"en": "Assistant Project Manager (I&E)"
+},
+"company": "MMR Group",
+"city": "Abilene, TX",
+"req": {
+"es": "Experiencia en construcción, coordinación y alcance de instrumentación y electricidad.",
+"en": "Construction coordination and instrumentation/electrical scope experience."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://mmrgroup.applytojob.com/apply/ez4oOTnOhm/Assistant-Project-Manager-IE"
 },
 {
 "id": "6251462004",
-"lvl": "otros",
+"grp": "GENERAL",
+"role": "tecnico",
 "zone": "otras",
+"sector": "energia",
 "status": "radar",
-"new": true,
+"new": false,
 "verified": "2026-12-08",
 "checked": "2026-12-08",
 "title": {
@@ -914,20 +1664,450 @@ var JOBS = /*OPP_DATA*/[
 "company": "Origis Energy",
 "city": "Odessa, TX",
 "req": {
-"es": "Licencia de conducir; experiencia según el nivel; viajes regionales ocasionales",
-"en": "Driver's license; experience depends on level; occasional regional travel"
+"es": "Licencia de conducir vigente; los requisitos de experiencia dependen del nivel.",
+"en": "Valid driver’s license; experience requirements vary by level."
 },
-"pay": {
-"es": "$25–45/h",
-"en": "$25–45/hr"
+"pay": "USD 25-45/h",
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/origisenergytechs/jobs/6251462004"
 },
-"url": "https://job-boards.greenhouse.io/origisenergytechs/jobs/6251462004",
-"sector": "solar"
+{
+"id": "249759",
+"grp": "F",
+"role": "aprendiz",
+"zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz electricista de año 1 o 3",
+"en": "Electrical Apprentice (Year 1 or 3)"
+},
+"company": "PCL Industrial Services",
+"city": "Pecos, TX",
+"req": {
+"es": "Programa acreditado o disposición a inscribirse; patrocinio publicado.",
+"en": "Accredited apprenticeship enrollment or willingness to enroll; sponsorship stated."
+},
+"pay": "USD 26–34/h",
+"cond": {
+"es": "60 h/sem; USD 200 por día trabajado para viajeros elegibles. Cierre 31 dic.",
+"en": "60 h/week; USD 200 per worked day for eligible travelers. Closes Dec 31."
+},
+"posted": "2026-08-06",
+"url": "https://craftlink.pcl.com/en-US/jobs/249759"
+},
+{
+"id": "51545",
+"grp": "GENERAL",
+"role": "aprendiz",
+"zone": "otras",
+"sector": "comercial",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz electricista de servicio",
+"en": "Electrician Apprentice - Service"
+},
+"company": "Rabalais Constructors",
+"city": "Corpus Christi, TX",
+"req": {
+"es": "Licencia de aprendiz válida; transporte fiable y flexibilidad para noches, fines de semana y festivos.",
+"en": "Valid electrical apprentice license; dependable transportation and flexibility for nights, weekends and holidays."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://careers-emcorgroup.icims.com/jobs/51545/rabalais-constructors%2C-llc/job"
+},
+{
+"id": "806704",
+"grp": "F",
+"role": "journeyman",
+"zone": "otras",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Electricista licenciado / oficial no clasificado",
+"en": "TDLR Licensed Electricians & Unclassified Journeyman"
+},
+"company": "Trillium Construction",
+"city": "Pecos, TX",
+"req": {
+"es": "Instalación comercial/industrial, EMT, conductores y equipos; licencia TDLR vigente para la banda de USD 46. La elegibilidad Apprentice sigue pendiente.",
+"en": "Commercial/industrial installation, EMT, wiring and equipment; active TDLR license for the $46 tier. Apprentice eligibility remains unconfirmed."
+},
+"pay": "USD 42/h (Unclassified Journeyman); USD 46/h (TDLR Licensed)",
+"cond": {
+"es": "60 h/sem; USD 200 por día trabajado. Inicio anuncia lunes; confirmar la fecha.",
+"en": "60 h/week; USD 200 per day worked. Posting says Monday; confirm the date."
+},
+"posted": "2026-12-08",
+"url": "https://trilliumstaffing.com/jobs/job/806704-tdlr-licensed-electricians-unclassified-journeyman-per-diem-offered-pecos-texas.html"
+},
+{
+"id": "620",
+"grp": "F",
+"role": "aprendiz",
+"zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendices eléctricos E2–E5",
+"en": "Electrical Apprentices"
+},
+"company": "Walker Engineering",
+"city": "Viajes / Travel",
+"req": {
+"es": "Licencia Texas Apprentice y 3 años en obra comercial o crítica; matrícula preferida.",
+"en": "Texas apprentice license and three years in commercial or critical work; enrollment preferred."
+},
+"pay": null,
+"cond": {
+"es": "Obra por asignar; disponibilidad para turnos, extras y viajes según proyecto.",
+"en": "Assignment pending; shift, overtime and travel availability as required."
+},
+"posted": null,
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/viewRequisition?cws=37&org=WP3X5Q&rid=620"
+},
+{
+"id": "619",
+"grp": "F",
+"role": "journeyman",
+"zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Oficial electricista",
+"en": "Electrical Journeyman"
+},
+"company": "Walker Engineering",
+"city": "Viajes / Travel",
+"req": {
+"es": "Credencial de oficial aplicable; consultar requisitos específicos del proyecto.",
+"en": "Applicable journeyman credential; confirm assignment-specific requirements."
+},
+"pay": null,
+"cond": {
+"es": "Asignación de obra pendiente.",
+"en": "Jobsite assignment pending."
+},
+"posted": null,
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/viewRequisition?cws=37&org=WP3X5Q&rid=619"
+},
+{
+"id": "613",
+"grp": "F",
+"role": "journeyman",
+"zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Oficial electricista",
+"en": "Electrical Journeyman"
+},
+"company": "Walker Engineering",
+"city": "West Texas",
+"req": {
+"es": "Consultar la licencia de oficial indicada en la ficha.",
+"en": "Check the journeyman credential specified in the posting."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/viewRequisition?cws=37&org=WP3X5Q&rid=613"
 },
 {
 "id": "612",
-"lvl": "aprendiz",
+"grp": "F",
+"role": "aprendiz",
 "zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz electricista",
+"en": "Apprentice Electrician"
+},
+"company": "Walker Engineering",
+"city": "West Texas",
+"req": {
+"es": "Texas Apprentice activa; tres años de experiencia.",
+"en": "Active Texas apprentice license; three years of experience."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/viewRequisition?cws=37&org=WP3X5Q&rid=612"
+},
+{
+"id": "390",
+"grp": "F",
+"role": "aprendiz",
+"zone": "otras",
+"sector": "afin",
+"status": "radar",
+"new": false,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Aprendiz electricista E2–E5",
+"en": "Apprentice Electrician E2–E5"
+},
+"company": "Walker Engineering",
+"city": "San Antonio, TX",
+"req": {
+"es": "Texas Apprentice vigente y un año en clasificación E2.",
+"en": "Active Texas apprentice license and one year in E2 classification."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/viewRequisition?cws=37&org=WP3X5Q&rid=390"
+},
+{
+"id": "8227832",
+"grp": "P",
+"role": "ingenieria",
+"zone": "fuera",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero de diseño de centros de datos",
+"en": "Data Center Design Engineer"
+},
+"company": "Cloudflare",
+"city": "Híbrido / Hybrid; sede a confirmar",
+"req": {
+"es": "Licenciatura o equivalente y 5+ años de diseño y operación mecánica y eléctrica en centros de datos.",
+"en": "Bachelor’s or equivalent experience plus 5+ years in data center mechanical/electrical design and operations."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/cloudflare/jobs/8227832"
+},
+{
+"id": "4505118009",
+"grp": "P",
+"role": "ingenieria",
+"zone": "fuera",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero eléctrico y representante del propietario",
+"en": "Electrical Engineer – Owner’s Representative & Field Services Site Lead"
+},
+"company": "Critical Facility Group",
+"city": "EE. UU. · remoto con viajes",
+"req": {
+"es": "Título eléctrico o experiencia equivalente. 8+ años en ingeniería eléctrica, protección y control o commissioning. PE preferida.",
+"en": "Electrical degree or equivalent experience. 8+ years in electrical engineering, protection and controls or commissioning. PE a plus."
+},
+"pay": null,
+"cond": {
+"es": "Viajes regionales 40–60%. Beneficios en ficha.",
+"en": "40–60% regional travel. Benefits in posting."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/criticalfacilitygroup/jobs/4505118009"
+},
+{
+"id": "4707260006",
+"grp": "P",
+"role": "commissioning",
+"zone": "fuera",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Agente de puesta en servicio de centros de datos",
+"en": "Data Center Commissioning Agent"
+},
+"company": "Decima International",
+"city": "St. Louis, MO",
+"req": {
+"es": "8+ años en obra MEP, ingeniería o commissioning; título técnico afín.",
+"en": "8+ years in MEP construction, engineering or commissioning; related technical degree."
+},
+"pay": null,
+"cond": {
+"es": "En sitio.",
+"en": "On-site."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/decimainternational/jobs/4707260006"
+},
+{
+"id": "5457318008",
+"grp": "F",
+"role": "supervision",
+"zone": "fuera",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Superintendente eléctrico principal",
+"en": "Superintendent – Electrical, Principal"
+},
+"company": "Hut 8",
+"city": "EE. UU. · proyectos itinerantes",
+"req": {
+"es": "3+ años supervisando oficios eléctricos en data centers, semiconductores, hospitales o industria pesada.",
+"en": "3+ years supervising electrical trades in data centers, semiconductor, hospitals or heavy industry."
+},
+"pay": null,
+"cond": {
+"es": "Viajes obligatorios. Obra nueva, sede específica sin publicar.",
+"en": "Travel required. New build, specific site unpublished."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/hut8/jobs/5457318008"
+},
+{
+"id": "4524458009",
+"grp": "P",
+"role": "commissioning",
+"zone": "fuera",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero de puesta en servicio eléctrica",
+"en": "Electrical Commissioning Engineer"
+},
+"company": "Overwatch",
+"city": "Texas remoto / remote",
+"req": {
+"es": "Título afín o experiencia de campo equivalente; pruebas eléctricas y commissioning.",
+"en": "Related degree or equivalent field experience; electrical testing and commissioning."
+},
+"pay": null,
+"cond": {
+"es": "Viajes 50–65%.",
+"en": "50–65% travel."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/overwatchcareers/jobs/4524458009"
+},
+{
+"id": "4524340009",
+"grp": "P",
+"role": "commissioning",
+"zone": "fuera",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Ingeniero líder de puesta en servicio eléctrica",
+"en": "Lead Electrical Commissioning Engineer"
+},
+"company": "Overwatch",
+"city": "Texas remoto / remote",
+"req": {
+"es": "3+ años en commissioning, ingeniería o misión crítica; 2+ en data centers y experiencia dirigiendo pruebas L1–L5.",
+"en": "3+ years in commissioning, engineering or mission critical work; 2+ in data centers and leadership of L1–L5 programs."
+},
+"pay": null,
+"cond": {
+"es": "Viajes 50–65%.",
+"en": "50–65% travel."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/overwatchcareers/jobs/4524340009"
+},
+{
+"id": "4526979009",
+"grp": "P",
+"role": "gestion",
+"zone": "fuera",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Gerente de proyecto eléctrico",
+"en": "Electrical Project Manager"
+},
+"company": "Overwatch",
+"city": "Fargo, ND",
+"req": {
+"es": "8+ años en gestión de construcción/MEP y 3+ en construcción de data centers.",
+"en": "8+ years in construction/MEP management and 3+ in data center construction."
+},
+"pay": null,
+"cond": null,
+"posted": null,
+"url": "https://job-boards.greenhouse.io/overwatchcareers/jobs/4526979009"
+},
+{
+"id": "4524347009",
+"grp": "P",
+"role": "gestion",
+"zone": "fuera",
+"sector": "dc",
+"status": "radar",
+"new": true,
+"verified": "2026-12-08",
+"checked": "2026-12-08",
+"title": {
+"es": "Gerente de proyectos de commissioning",
+"en": "Project Manager"
+},
+"company": "Overwatch Mission Critical",
+"city": "Texas · remoto con viajes",
+"req": {
+"es": "4–7 años en gestión o ejecución de construcción y ≥2 años en infraestructura crítica. Título afín o experiencia militar equivalente.",
+"en": "4–7 years in project management or construction execution, with ≥2 years in mission-critical infrastructure. Related degree or equivalent military experience."
+},
+"pay": null,
+"cond": {
+"es": "Viajes estimados 50–65%.",
+"en": "Expected travel 50–65%."
+},
+"posted": null,
+"url": "https://job-boards.greenhouse.io/overwatchcareers/jobs/4524347009"
+},
+{
+"id": "806092",
+"grp": "F",
+"role": "aprendiz",
+"zone": "fuera",
+"sector": "dc",
 "status": "radar",
 "new": true,
 "verified": "2026-12-08",
@@ -936,85 +2116,118 @@ var JOBS = /*OPP_DATA*/[
 "es": "Aprendiz electricista",
 "en": "Apprentice Electrician"
 },
-"company": "Walker Engineering",
-"city": "Oeste de Texas",
+"company": "Trillium Construction",
+"city": "Harwood, ND",
 "req": {
-"es": "Licencia TDLR de aprendiz; 3 años de experiencia; se prefiere diploma o GED",
-"en": "TDLR apprentice license; 3 years of experience; diploma or GED preferred"
+"es": "Registro de aprendiz de Dakota del Norte.",
+"en": "North Dakota apprentice registration."
 },
-"pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=612",
-"sector": "comercial"
+"pay": "Hasta / Up to USD 41.50/h",
+"cond": {
+"es": "72 h/sem; USD 170/día los 7 días; 6+ semanas.",
+"en": "72 h/week; USD 170/day, seven days; 6+ weeks."
 },
-{
-"id": "620",
-"lvl": "aprendiz",
-"zone": "otras",
-"status": "radar",
-"new": true,
-"verified": "2026-12-08",
-"checked": "2026-12-08",
-"title": {
-"es": "Aprendiz electricista (de viaje)",
-"en": "Apprentice Electrician (Travel)"
-},
-"company": "Walker Engineering",
-"city": "Viajes · según asignación",
-"req": {
-"es": "Licencia TDLR de aprendiz; 3 años en obra comercial o de misión crítica (E2–E5 según evaluación); se prefieren OSHA 10/30 y centros de datos",
-"en": "TDLR apprentice license; 3 years of commercial or mission-critical work (E2–E5 by assessment); OSHA 10/30 and data centers preferred"
-},
-"pay": null,
-"url": "https://phg.tbe.taleo.net/phg04/ats/careers/v2/applyRequisition?cws=37&org=WP3X5Q&rid=620",
-"sector": "dc"
+"posted": "2026-12-08",
+"url": "https://trilliumstaffing.com/jobs/job/806092-apprentice-electrician-per-diem-offered-harwood-north-dakota.html"
 }
 ];
-var T = {
- es:{sub:"Oportunidades",eyebrow:"Fly Electric Oportunidades",h1:"Trabajo en el oficio eléctrico, <em>revisado y en español</em>",lead:"Vacantes de electricista en Houston y Texas. Te decimos qué puesto es, qué licencia de TDLR piden y dónde aplicar: siempre en la fuente oficial del empleador.",sTotal:"vacantes en la lista",sOk:"verificadas",sPend:"revisadas por una persona",st:{radar:"Verificada por el Radar",person:"Revisada por una persona",emp:"Confirmada por el empleador",form:"Formulario activo"},by:{radar:"Verificada por Fly Workforce Radar el",person:"Revisada por una persona el",emp:"Confirmada por el empleador el"},notice:"<b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Solo reunimos vacantes públicas. Antes de aplicar, confirma con el empleador que la vacante sigue abierta y sus condiciones. Nunca pagues por un trabajo.",fAll:"Todos",fApr:"Aprendiz",fSup:"Foreman / Superintendente",fOtr:"Otros puestos",fZall:"Todo Texas",fZhou:"Área de Houston",fZotr:"Otras ciudades",fOk:"✔ Solo verificadas",navEmp:"Empresas",qPh:"Buscar por puesto, empresa o ciudad",cnt:"vacantes",sc:{comercial:"Construcción comercial",dc:"Data Centers",solar:"Energía solar",industrial:"Industria y energía"},shr:"Compartir esta vacante",shrTxt:"Vacante de electricista en Fly Electric Oportunidades:",copied:"Enlace copiado",howH:"Antes de aplicar",how1:"Abre la vacante en la fuente oficial y confirma que sigue abierta.",how2:"Revisa qué licencia de TDLR piden. Para empezar, la licencia de aprendiz se saca en línea, sin examen.",how3:"Pregunta lo que falte: salario, horario, horas extra y per diem.",how4:"Aplica directo con el empleador. Nadie te debe cobrar por aplicar.",startH:"¿Apenas empiezas?",startP:"Mira en 2 minutos cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.",startB:"Ver los videos en Academy",legal:"Información recopilada de publicaciones públicas de los empleadores. Cada vacante indica cómo se comprobó: «Verificada por el Radar» significa que nuestro sistema automatizado Fly Workforce Radar encontró la vacante abierta en la fuente oficial en la fecha indicada; «Revisada por una persona» significa que alguien de Fly Electric la abrió y la revisó; «Confirmada por el empleador» significa que la empresa nos la confirmó directamente; «Formulario activo» significa que solo se comprobó que el formulario oficial estaba visible. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric Solutions LLC no está afiliada a estas empresas. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo.",
-  ok:"Verificada",pend:"Formulario activo",nw:"NUEVA",lv:{aprendiz:"Aprendiz",journeyman:"Journeyman",supervision:"Supervisión",otros:"Otros puestos"},req:"Requisitos",pay:"Pago publicado",na:"Por confirmar con el empleador",nopay:"No publicado",ver:"Verificada por una persona el",chk:"Formulario oficial visto el",apply:"Ver y aplicar en la fuente oficial ↗",empty:"No hay vacantes con estos filtros por ahora.",upd:"Actualizado el"},
- en:{sub:"Opportunities",eyebrow:"Fly Electric Opportunities",h1:"Electrical trade jobs, <em>reviewed and in Spanish</em>",lead:"Electrician openings in Houston and Texas. We tell you what the job is, which TDLR license it requires and where to apply: always at the employer's official source.",sTotal:"openings listed",sOk:"verified",sPend:"reviewed by a person",st:{radar:"Verified by Radar",person:"Reviewed by a person",emp:"Confirmed by employer",form:"Active form"},by:{radar:"Verified by Fly Workforce Radar on",person:"Reviewed by a person on",emp:"Confirmed by the employer on"},notice:"<b>Fly charges nothing, is not a staffing agency and does not hire for these companies.</b> We only gather public postings. Before applying, confirm with the employer that the job is still open and its terms. Never pay for a job.",fAll:"All",fApr:"Apprentice",fSup:"Foreman / Superintendent",fOtr:"Other roles",fZall:"All Texas",fZhou:"Houston area",fZotr:"Other cities",fOk:"✔ Verified only",navEmp:"Employers",qPh:"Search by job, company or city",cnt:"openings",sc:{comercial:"Commercial construction",dc:"Data Centers",solar:"Solar energy",industrial:"Industrial & power"},shr:"Share this opening",shrTxt:"Electrician opening on Fly Electric Opportunities:",copied:"Link copied",howH:"Before you apply",how1:"Open the posting at the official source and confirm it is still open.",how2:"Check which TDLR license is required. To start, the apprentice license is online, with no exam.",how3:"Ask what's missing: pay, schedule, overtime and per diem.",how4:"Apply directly with the employer. No one should charge you to apply.",startH:"Just starting out?",startP:"Watch, in 2 minutes, how to get an electrician job in Texas step by step, and what electricians earn according to government data.",startB:"Watch the videos on Academy",legal:"Information gathered from employers' public postings. Each opening shows how it was checked: “Verified by Radar” means our automated Fly Workforce Radar found it open at the official source on the date shown; “Reviewed by a person” means someone at Fly Electric opened and reviewed it; “Confirmed by employer” means the company confirmed it to us directly; “Active form” means only that the official form was visible. Any opening may close at any time. Fly Electric Solutions LLC is not affiliated with these companies. Work authorization is required to work formally in the U.S.",
-  ok:"Verified",pend:"Active form",nw:"NEW",lv:{aprendiz:"Apprentice",journeyman:"Journeyman",supervision:"Supervision",otros:"Other roles"},req:"Requirements",pay:"Published pay",na:"To be confirmed with the employer",nopay:"Not published",ver:"Verified by a person on",chk:"Official form seen on",apply:"View and apply at the official source ↗",empty:"No openings match these filters right now.",upd:"Updated"}
+var REPORTS = /*REP_DATA*/[{"key": "dc-campo", "lang": "es", "file": "/informes/fly-dc-campo-es.pdf", "count": 18, "date": "2026-12-08"}, {"key": "dc-campo", "lang": "en", "file": "/informes/fly-dc-campo-en.pdf", "count": 18, "date": "2026-12-08"}, {"key": "dc-prof", "lang": "es", "file": "/informes/fly-dc-prof-es.pdf", "count": 32, "date": "2026-12-08"}, {"key": "dc-prof", "lang": "en", "file": "/informes/fly-dc-prof-en.pdf", "count": 32, "date": "2026-12-08"}, {"key": "general", "lang": "es", "file": "/informes/fly-general-es.pdf", "count": 73, "date": "2026-12-08"}, {"key": "general", "lang": "en", "file": "/informes/fly-general-en.pdf", "count": 73, "date": "2026-12-08"}];
+var T={
+ es:{sub:"Oportunidades",navEmp:"Empresas",eyebrow:"Fly Electric Oportunidades",h1:"Oportunidades laborales para el <em>talento eléctrico y energético</em>",lead:"Encuentra oportunidades para electricistas, técnicos, ingenieros y profesionales en Data Centers, construcción, industria y energía. Consulta los requisitos y aplica directamente en los canales oficiales de cada empresa.",
+  sTotal:"vacantes vigentes",sDc:"en Data Centers y misión crítica",sPro:"para ingenieros, técnicos y profesionales",
+  notice:"<b>Fly no cobra nada, no es agencia de empleo y no contrata por estas empresas.</b> Reunimos vacantes públicas y te llevamos al canal oficial de cada empresa. Antes de aplicar, confirma que la vacante sigue abierta. Nunca pagues por un trabajo.",
+  acc:{campo:["Personal de campo","Aprendices, journeymen y supervisores"],profesionales:["Ingenieros y profesionales","Ingeniería, commissioning, gestión, estimación y HSE"],"data-centers":["Data Centers","Misión crítica y alternativas afines"],tecnicos:["Técnicos especializados","Commissioning, pruebas y mantenimiento"],"industrial-comercial":["Industrial y comercial","Construcción y servicios eléctricos"],energia:["Energía y renovables","Solar, almacenamiento y potencia"]},
+  fRole:"Puesto",fZone:"Zona",fSec:"Sector",all:"Todos",allZ:"Todo",
+  role:{aprendiz:"Aprendiz",journeyman:"Journeyman",supervision:"Foreman / Superintendente",tecnico:"Técnico especializado",commissioning:"Commissioning",ingenieria:"Ingeniería",gestion:"Gestión de proyectos",estimacion:"Estimación",hse:"HSE",qaqc:"QA/QC"},
+  zone:{houston:"Área de Houston",dfw:"Dallas–Fort Worth",austin:"Austin",amarillo:"Amarillo",otras:"Otras ciudades de Texas",fuera:"Remoto / fuera de Texas"},
+  sc:{dc:"Data Centers y misión crítica",afin:"Afín a data centers",comercial:"Industrial y comercial",energia:"Energía y renovables"},
+  grpDc:"Data Centers y misión crítica",grpDcP:"La ficha oficial ubica el puesto en un data center o una instalación de misión crítica.",grpAf:"Alternativas eléctricas afines",grpAfP:"Trabajo eléctrico comparable; la ficha no confirma que la obra sea un data center.",
+  showing:"Mostrando:",clear:"Quitar",qPh:"Buscar por puesto, empresa o ciudad",cnt:"vacantes",
+  st:{radar:"Verificada por el Radar",person:"Revisada por una persona",emp:"Confirmada por el empleador",form:"Formulario activo"},by:{radar:"Comprobada en el portal oficial por Fly Workforce Radar el",person:"Revisada por una persona el",emp:"Confirmada por el empleador el"},chk:"Revisión del",
+  nw:"NUEVA",req:"Requisitos",pay:"Pago publicado",nopay:"No publicado",na:"Por confirmar con el empleador",cond:"Condiciones",posted:"Publicada",apply:"Ver y aplicar en la fuente oficial ↗",empty:"No hay vacantes con estos filtros por ahora.",
+  shr:"Compartir esta vacante",shrTxt:"Vacante en Fly Electric Oportunidades:",
+  dlH:"Informes laborales Fly Electric",dlLink:"📄 Descargar los informes en PDF",dlSub:"Edición del",dlT:{"dc-campo":["Data Centers · Personal de campo","oportunidades de campo en data centers y trabajos eléctricos afines"],"dc-prof":["Data Centers · Profesionales","oportunidades profesionales y especializadas"],general:["Fly Oportunidades Laborales","requisiciones en el inventario general"]},pdfEs:"PDF Español",pdfEn:"PDF English",
+  howH:"Antes de aplicar",howL:"<li>Abre la vacante en la fuente oficial y confirma que sigue abierta.</li><li>Revisa qué licencia o certificación piden. Para empezar en el oficio, la licencia de aprendiz de TDLR se saca en línea, sin examen.</li><li>Pregunta lo que falte: salario, horario, horas extra, per diem y viajes.</li><li>Aplica directo con el empleador. Nadie te debe cobrar por aplicar.</li>",
+  startH:"¿Apenas empiezas?",startP:"Mira cómo conseguir trabajo de electricista en Texas, paso a paso, y cuánto se gana según los datos del gobierno.",startB:"Ver los videos en Academy",empP:"¿Tu empresa contrata talento eléctrico o profesional? Divulgamos tus vacantes gratis.",empB:"Fly Electric Partner Network",
+  legal:"Información tomada de publicaciones públicas de los empleadores. Cada vacante indica cómo se comprobó: «Verificada por el Radar» significa que nuestro sistema automatizado Fly Workforce Radar encontró la ficha abierta en el portal oficial en la fecha indicada; «Revisada por una persona» significa que alguien de Fly Electric la abrió y la revisó; «Confirmada por el empleador» significa que la empresa nos la confirmó directamente. Cualquier vacante puede cerrarse en cualquier momento. Fly Electric divulga oportunidades de forma gratuita, no garantiza contrataciones y no está afiliada a estas empresas. Las aplicaciones se hacen directamente ante cada empresa. Para trabajar formalmente en EE. UU. se necesita autorización de trabajo."},
+ en:{sub:"Opportunities",navEmp:"Employers",eyebrow:"Fly Electric Opportunities",h1:"Job opportunities for <em>electrical and energy talent</em>",lead:"Find opportunities for electricians, technicians, engineers and professionals in data centers, construction, industry and energy. Review the requirements and apply directly through each company's official channels.",
+  sTotal:"open positions",sDc:"in data centers and mission critical",sPro:"for engineers, technicians and professionals",
+  notice:"<b>Fly charges nothing, is not a staffing agency and does not hire for these companies.</b> We gather public postings and send you to each company's official channel. Before applying, confirm the opening is still live. Never pay for a job.",
+  acc:{campo:["Field personnel","Apprentices, journeymen and supervisors"],profesionales:["Engineers and professionals","Engineering, commissioning, project management, estimating and HSE"],"data-centers":["Data Centers","Mission critical and related alternatives"],tecnicos:["Specialized technicians","Commissioning, testing and maintenance"],"industrial-comercial":["Industrial and commercial","Construction and electrical services"],energia:["Energy and renewables","Solar, storage and power"]},
+  fRole:"Role",fZone:"Area",fSec:"Sector",all:"All",allZ:"All",
+  role:{aprendiz:"Apprentice",journeyman:"Journeyman",supervision:"Foreman / Superintendent",tecnico:"Specialized technician",commissioning:"Commissioning",ingenieria:"Engineering",gestion:"Project management",estimacion:"Estimating",hse:"HSE",qaqc:"QA/QC"},
+  zone:{houston:"Houston area",dfw:"Dallas–Fort Worth",austin:"Austin",amarillo:"Amarillo",otras:"Other Texas cities",fuera:"Remote / outside Texas"},
+  sc:{dc:"Data centers & mission critical",afin:"Related to data centers",comercial:"Industrial & commercial",energia:"Energy & renewables"},
+  grpDc:"Data centers and mission critical",grpDcP:"The official posting places the role at a data center or mission-critical facility.",grpAf:"Related electrical alternatives",grpAfP:"Comparable electrical work; the posting does not confirm a data center site.",
+  showing:"Showing:",clear:"Clear",qPh:"Search by job, company or city",cnt:"openings",
+  st:{radar:"Verified by Radar",person:"Reviewed by a person",emp:"Confirmed by employer",form:"Active form"},by:{radar:"Checked on the official portal by Fly Workforce Radar on",person:"Reviewed by a person on",emp:"Confirmed by the employer on"},chk:"Review of",
+  nw:"NEW",req:"Requirements",pay:"Published pay",nopay:"Not published",na:"To be confirmed with the employer",cond:"Conditions",posted:"Posted",apply:"View and apply at the official source ↗",empty:"No openings match these filters right now.",
+  shr:"Share this opening",shrTxt:"Opening on Fly Electric Opportunities:",
+  dlH:"Fly Electric job reports",dlLink:"📄 Download the PDF reports",dlSub:"Edition of",dlT:{"dc-campo":["Data Centers · Field personnel","field openings in data centers and related electrical work"],"dc-prof":["Data Centers · Professionals","professional and specialized openings"],general:["Fly Job Opportunities","requisitions in the general inventory"]},pdfEs:"PDF Español",pdfEn:"PDF English",
+  howH:"Before you apply",howL:"<li>Open the posting at the official source and confirm it is still open.</li><li>Check which license or certification is required. To start in the trade, the TDLR apprentice license is online, with no exam.</li><li>Ask what's missing: pay, schedule, overtime, per diem and travel.</li><li>Apply directly with the employer. No one should charge you to apply.</li>",
+  startH:"Just starting out?",startP:"Watch how to get an electrician job in Texas step by step, and what electricians earn according to government data.",startB:"Watch the videos on Academy",empP:"Is your company hiring electrical or professional talent? We share your openings for free.",empB:"Fly Electric Partner Network",
+  legal:"Information taken from employers' public postings. Each opening shows how it was checked: “Verified by Radar” means our automated Fly Workforce Radar found the posting open on the official portal on the date shown; “Reviewed by a person” means someone at Fly Electric opened and reviewed it; “Confirmed by employer” means the company confirmed it to us directly. Any opening may close at any time. Fly Electric shares opportunities for free, does not guarantee hiring and is not affiliated with these companies. Applications are made directly with each company. Work authorization is required to work formally in the U.S."}
 };
-var L="es",F={lvl:"all",zone:"all",sector:"all",ok:false,q:""};
-var SECS=["dc","solar","industrial","comercial"];
-function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+var ROLES=["aprendiz","journeyman","supervision","tecnico","commissioning","ingenieria","gestion","estimacion","hse","qaqc"],ZONES=["houston","dfw","austin","amarillo","otras","fuera"],SECS=["dc","afin","comercial","energia"];
+var FIELD=["aprendiz","journeyman","supervision"],PROF=["ingenieria","commissioning","gestion","estimacion","hse","qaqc","tecnico"];
+var ACC={campo:function(j){return FIELD.indexOf(j.role)>-1},profesionales:function(j){return ["ingenieria","commissioning","gestion","estimacion","hse","qaqc"].indexOf(j.role)>-1},"data-centers":function(j){return j.sector==="dc"||j.sector==="afin"},tecnicos:function(j){return j.role==="tecnico"||j.role==="commissioning"},"industrial-comercial":function(j){return j.sector==="comercial"||j.sector==="afin"},energia:function(j){return j.sector==="energia"}};
+var L="es",F={acc:"",role:"all",zone:"all",sector:"all",q:""};
 try{var s=localStorage.getItem("fly-lang");if(s==="en"||s==="es")L=s;}catch(e){}
-function fmtDate(d){var p=d.split("-");var m=L==="es"?["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return L==="es"?(+p[2])+" "+m[p[1]-1]+" "+p[0]:m[p[1]-1]+" "+(+p[2])+", "+p[0];}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function fmtDate(d){if(!d)return "";var p=d.slice(0,10).split("-");var m=L==="es"?["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return L==="es"?(+p[2])+" "+m[p[1]-1]+" "+p[0]:m[p[1]-1]+" "+(+p[2])+", "+p[0];}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]});}
 function row(k,v,naTxt){return '<dt>'+k+'</dt>'+(v?'<dd>'+esc(v)+'</dd>':'<dd class="na">'+naTxt+'</dd>');}
+function cnt(fn){return JOBS.filter(fn).length;}
+function btns(f,keys,labels,allTxt){var ks=keys.filter(function(k){return JOBS.some(function(j){return j[f]===k})});if(ks.length<2)return "";return '<span class="sep"></span>'+['all'].concat(ks).map(function(k){return '<button class="f" data-f="'+f+'" data-v="'+k+'" aria-pressed="'+(F[f]===k)+'">'+(k==="all"?allTxt:labels[k])+'</button>'}).join("");}
+function card(j,t){var ok=j.status!=="form";var bcls=j.status==="form"?"pend":(j.status==="radar"?"rad":"ok");
+  return '<article class="job'+(ok?' ok':'')+'" id="v-'+esc(j.id)+'"><div class="job-top"><div><div class="lvl">'+t.role[j.role]+(j.sector==="dc"||j.sector==="afin"||j.sector==="energia"?'<span class="sec '+j.sector+'">'+t.sc[j.sector]+'</span>':'')+(j.new?'<span class="new">'+t.nw+'</span>':'')+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+bcls+'">'+(bcls==="ok"?"✔ ":"")+t.st[j.status]+'</span></div>'+
+  '<dl class="facts">'+row(t.req,j.req&&j.req[L],t.na)+row(t.pay,j.pay,t.nopay)+(j.cond&&j.cond[L]?row(t.cond,j.cond[L],""):"")+(j.posted?row(t.posted,fmtDate(j.posted),""):"")+'</dl>'+
+  '<div class="meta">'+(ok?t.by[j.status]+' '+fmtDate(j.verified):t.chk+' '+fmtDate(j.checked))+'</div>'+
+  '<div class="actions"><a class="btn '+(ok?'btn-yellow':'btn-ghost')+'" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">'+t.apply+'</a><button type="button" class="share" data-share="'+esc(j.id)+'" aria-label="'+t.shr+'" title="'+t.shr+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div></article>';}
 function render(){
   var t=T[L];document.documentElement.lang=L;
-  document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(t[k]!=null)el.innerHTML=t[k];});
+  document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(t[k]!=null&&typeof t[k]==="string")el.innerHTML=t[k];});
   document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===L)});
-  var okN=JOBS.filter(function(j){return j.status!=="form"}).length,huN=JOBS.filter(function(j){return j.status==="person"||j.status==="emp"}).length;
-  document.getElementById("sTotal").textContent=JOBS.length;document.getElementById("sOk").textContent=okN;document.getElementById("sPend").textContent=huN;document.getElementById("sPend").parentNode.style.display=huN?"":"none";
-  document.getElementById("q").placeholder=t.qPh;document.getElementById("q").setAttribute("aria-label",t.qPh);
-  document.querySelectorAll('[data-f="lvl"],[data-f="zone"]').forEach(function(b){if(b.dataset.v==="all")return;var n=JOBS.filter(function(j){return j[b.dataset.f]===b.dataset.v}).length;b.style.display=n?"":"none";});
-  var present=SECS.filter(function(s){return JOBS.some(function(j){return j.sector===s})});
-  document.getElementById("secSep").style.display=present.length>1?"":"none";document.getElementById("secBox").style.display=present.length>1?"contents":"none";
-  document.getElementById("secBox").innerHTML=present.length>1?['all'].concat(present).map(function(s){return '<button class="f" data-f="sector" data-v="'+s+'" aria-pressed="'+(F.sector===s)+'">'+(s==="all"?t.fAll:t.sc[s])+'</button>'}).join(""):"";
+  document.getElementById("sTotal").textContent=JOBS.length;
+  document.getElementById("sDc").textContent=cnt(function(j){return j.sector==="dc"});
+  document.getElementById("sPro").textContent=cnt(function(j){return PROF.indexOf(j.role)>-1});
+  document.getElementById("acc").innerHTML=Object.keys(ACC).map(function(k){var n=cnt(ACC[k]);if(!n)return "";return '<a href="#'+k+'" data-acc="'+k+'" aria-current="'+(F.acc===k)+'"><b>'+t.acc[k][0]+'</b><span>'+t.acc[k][1]+' · <i>'+n+'</i></span></a>'}).join("");
+  document.getElementById("filters").innerHTML=btns("role",ROLES,t.role,t.all).slice(25)+btns("zone",ZONES,t.zone,t.allZ)+btns("sector",SECS,t.sc,t.all);
+  var q=document.getElementById("q");q.placeholder=t.qPh;q.setAttribute("aria-label",t.qPh);
+  document.getElementById("active").innerHTML=F.acc?'<span class="chip">'+t.showing+' '+t.acc[F.acc][0]+' <button type="button" id="clrAcc" aria-label="'+t.clear+'">✕</button></span>':"";
   var qq=norm(F.q).split(/\s+/).filter(Boolean);
-  var list=JOBS.filter(function(j){var hay=norm([j.title.es,j.title.en,j.company,j.city,t.lv[j.lvl],t.sc[j.sector]].join(" "));return (F.lvl==="all"||j.lvl===F.lvl)&&(F.zone==="all"||j.zone===F.zone)&&(F.sector==="all"||j.sector===F.sector)&&(!F.ok||j.status!=="form")&&qq.every(function(w){return hay.indexOf(w)>-1})})
-    .sort(function(a,b){var r={emp:0,person:1,radar:2,form:3};return r[a.status]-r[b.status]});
+  var list=JOBS.filter(function(j){var hay=norm([j.title.es,j.title.en,j.company,j.city,T.es.role[j.role],T.en.role[j.role],T.es.sc[j.sector],T.en.sc[j.sector]].join(" "));
+    return (!F.acc||ACC[F.acc](j))&&(F.role==="all"||j.role===F.role)&&(F.zone==="all"||j.zone===F.zone)&&(F.sector==="all"||j.sector===F.sector)&&qq.every(function(w){return hay.indexOf(w)>-1})});
+  var rk={emp:0,person:1,radar:2,form:3};
+  list.sort(function(a,b){return rk[a.status]-rk[b.status]});
   document.getElementById("count").textContent=list.length+" "+t.cnt;
-  var h=list.map(function(j){var ok=j.status!=="form";return '<article class="job'+(ok?' ok':'')+'" id="v-'+esc(j.id)+'"><div class="job-top"><div><div class="lvl">'+t.lv[j.lvl]+(j.sector!=="comercial"?'<span class="sec">'+t.sc[j.sector]+'</span>':'')+(j.new?'<span class="new">'+t.nw+'</span>':'')+'</div><h3>'+esc(j.title[L])+'</h3><div class="co">'+esc(j.company)+' · '+esc(j.city)+'</div></div><span class="badge '+(j.status==="form"?'pend">'+t.st.form:(j.status==="radar"?'rad">'+t.st.radar:'ok">✔ '+t.st[j.status]))+'</span></div>'+
-    '<dl class="facts">'+row(t.req,j.req&&j.req[L],t.na)+row(t.pay,j.pay&&j.pay[L],t.nopay)+'</dl>'+
-    '<div class="meta">'+(ok?t.by[j.status]+' '+fmtDate(j.verified)+' · ':'')+t.chk+' '+fmtDate(j.checked)+'</div>'+
-    '<div class="actions"><a class="btn '+(ok?'btn-yellow':'btn-ghost')+'" href="'+esc(j.url)+'" target="_blank" rel="noopener nofollow">'+t.apply+'</a><button type="button" class="share" data-share="'+esc(j.id)+'" aria-label="'+t.shr+'" title="'+t.shr+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div></article>'}).join("");
+  var h;
+  if(F.acc==="data-centers"){var a=list.filter(function(j){return j.sector==="dc"}),b=list.filter(function(j){return j.sector==="afin"});
+    h=(a.length?'<h3 class="grp-h">'+t.grpDc+' · '+a.length+'</h3><p class="grp-p">'+t.grpDcP+'</p>'+a.map(function(j){return card(j,t)}).join(""):"")+(b.length?'<h3 class="grp-h">'+t.grpAf+' · '+b.length+'</h3><p class="grp-p">'+t.grpAfP+'</p>'+b.map(function(j){return card(j,t)}).join(""):"");}
+  else h=list.map(function(j){return card(j,t)}).join("");
   document.getElementById("list").innerHTML=h||'<div class="empty">'+t.empty+'</div>';
+  var dl=document.getElementById("informes");
+  document.getElementById("dlLink").hidden=!REPORTS.length;
+  if(REPORTS.length){dl.hidden=false;var keys=[];REPORTS.forEach(function(r){if(keys.indexOf(r.key)<0)keys.push(r.key)});
+    document.getElementById("dlSub").textContent=t.dlSub+" "+fmtDate(REPORTS[0].date);
+    document.getElementById("dlGrid").innerHTML=keys.map(function(k){var rs=REPORTS.filter(function(r){return r.key===k});var es=rs.filter(function(r){return r.lang==="es"})[0],en=rs.filter(function(r){return r.lang==="en"})[0];
+      return '<div class="box"><h3>'+t.dlT[k][0]+'</h3><p><b style="color:#fff">'+rs[0].count+'</b> '+t.dlT[k][1]+'</p><div class="row">'+(es?'<a class="btn btn-yellow" href="'+es.file+'" download>'+t.pdfEs+'</a>':'')+(en?'<a class="btn btn-ghost" href="'+en.file+'" download>'+t.pdfEn+'</a>':'')+'</div></div>'}).join("");}
+  else dl.hidden=true;
 }
+function setAcc(k,scroll){F.acc=k;F.role="all";F.zone="all";F.sector="all";try{history.replaceState(null,"",k?"#"+k:location.pathname)}catch(e){}render();if(scroll)document.getElementById("q").scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("acc").addEventListener("click",function(e){var a=e.target.closest("[data-acc]");if(!a)return;e.preventDefault();setAcc(F.acc===a.dataset.acc?"":a.dataset.acc,true);});
+document.getElementById("active").addEventListener("click",function(e){if(e.target.id==="clrAcc")setAcc("",false);});
+document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;F[b.dataset.f]=b.dataset.v;render();});
 document.getElementById("q").addEventListener("input",function(e){F.q=e.target.value;render();});
 document.getElementById("list").addEventListener("click",function(e){var b=e.target.closest("[data-share]");if(!b)return;var j=JOBS.filter(function(x){return x.id===b.dataset.share})[0];if(!j)return;var t=T[L];
   var url="https://flyelectricsolution.com/oportunidades#v-"+encodeURIComponent(j.id);var txt=t.shrTxt+" "+j.title[L]+" · "+j.company+" · "+j.city;
   if(navigator.share){navigator.share({title:j.title[L],text:txt,url:url}).catch(function(){});}
   else{window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+url),"_blank","noopener");}});
-function goHash(){var id=decodeURIComponent((location.hash||"").replace(/^#/,""));if(!/^v-/.test(id))return;var el=document.getElementById(id);if(!el){F={lvl:"all",zone:"all",sector:"all",ok:false,q:""};document.getElementById("q").value="";document.querySelectorAll('#filters [data-f]').forEach(function(x){x.setAttribute("aria-pressed",x.dataset.v==="all")});document.getElementById("onlyOk").setAttribute("aria-pressed","false");render();el=document.getElementById(id);}
+function goHash(){var id=decodeURIComponent((location.hash||"").replace(/^#/,""));
+  if(ACC[id]){F.acc=id;render();return;}
+  if(!/^v-/.test(id))return;F={acc:"",role:"all",zone:"all",sector:"all",q:""};document.getElementById("q").value="";render();var el=document.getElementById(id);
   if(el){el.classList.add("hl");setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"center"})},150);}}
 window.addEventListener("hashchange",goHash);
-document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
-  if(b.id==="onlyOk"){F.ok=!F.ok;b.setAttribute("aria-pressed",F.ok);}
-  else{F[b.dataset.f]=b.dataset.v;document.querySelectorAll('[data-f="'+b.dataset.f+'"]').forEach(function(x){x.setAttribute("aria-pressed",x===b)});}
-  render();});
 document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){L=b.dataset.lang;try{localStorage.setItem("fly-lang",L)}catch(e){}render();});});
 render();goHash();
 </script>
