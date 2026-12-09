@@ -33,6 +33,8 @@ jobs:
           cp calculadora.html _site/ || true
           cp academy.html _site/ || true
           cp oportunidades.html _site/ || true
+          cp empresas.html _site/ || true
+          cp -r informes _site/ || true
           cp -r academy-assets _site/ || true
           cp CNAME _site/ || true
           cp robots.txt _site/ || true
