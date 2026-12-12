@@ -25,14 +25,49 @@ OUT_PDF = os.path.join(ROOT, "informes")
 OVR = json.load(open(os.path.join(ROOT, "tools", "fwr-overrides.json"), encoding="utf-8"))
 
 # Nombres fijos de los informes en la web: (clave, idioma) -> patrón del archivo del Radar
-REPORTS = [
-    ("dc-campo", "es", r"DATA-CENTERS-PERSONAL-CAMPO-ES", "F"),
-    ("dc-campo", "en", r"DATA-CENTERS-PERSONAL-CAMPO-EN", "F"),
-    ("dc-prof", "es", r"DATA-CENTERS-PROFESIONALES-ES", "P"),
-    ("dc-prof", "en", r"DATA-CENTERS-PROFESIONALES-EN", "P"),
-    ("general", "es", r"OPORTUNIDADES-LABORALES-ES", "ALL"),
-    ("general", "en", r"JOB-OPPORTUNITIES-EN", "ALL"),
+# Desde el 12 dic 2026 solo se publican los informes en español, generados aquí mismo
+# (tools/fwr_pdf.py) a partir de las vacantes ya revisadas, para que el PDF nunca diga algo
+# distinto de la página (vacantes cerradas, teléfonos, textos corregidos).
+REPORTS = [("dc-campo", "es", "F"), ("dc-prof", "es", "P"), ("general", "es", "ALL")]
+
+# Ubicación y pago vienen en un solo campo, a veces mezclando español e inglés.
+# Se guardan las dos versiones: city/pay (español) y cityEn/payEn (inglés).
+LOC_FIX = [  # (patrón, español, inglés)
+    (r"; feria en Spring$", "", ""),
+    (r"^Híbrido / Hybrid; sede a confirmar$", "Híbrido; sede por confirmar", "Hybrid; location to be confirmed"),
+    (r"^Texas remoto / remote$", "Texas, remoto", "Texas, remote"),
+    (r"^Viajes / Travel$", "Itinerante (viajes)", "Traveling"),
+    (r"^EE\. UU\. · proyectos itinerantes$", None, "USA · traveling projects"),
+    (r"^EE\. UU\. · remoto con viajes$", None, "USA · remote with travel"),
+    (r"^Múltiples sedes; obra asignada pendiente$", None, "Multiple sites; assignment pending"),
+    (r" y otras sedes$", None, " and other sites"),
+    (r" / remoto", None, " / remote"),
+    (r" entre sedes$", None, " (multiple sites)"),
+    (r" inicialmente$", None, " (initially)"),
+    (r"; viajes nacionales$", None, "; national travel"),
+    (r"; trabajo itinerante nacional$", None, "; national traveling work"),
+    (r" como base; obra itinerante$", None, " base; traveling work"),
+    (r"; confirmar obra al viajar$", None, "; site to be confirmed when traveling"),
+    (r"; confirmar obra$", None, "; site to be confirmed"),
+    (r"; confirmar asignación$", None, "; assignment to be confirmed"),
+    (r" o ", None, " or "),
 ]
+PAY_FIX = [
+    (r"^Hasta / Up to ", "Hasta ", "Up to "),
+    (r" \((?:banda anunciada|banda de publicación) / posted range\)", " (banda publicada)", " (posted range)"),
+    (r"/año$", "/año", "/yr"),
+    (r" en Andrews/Pecos$", " en Andrews/Pecos", " in Andrews/Pecos"),
+    (r" \(Aprendiz / apprentice\)$", " (aprendiz)", " (apprentice)"),
+]
+def two(v, fixes):
+    es = en = v
+    for pat, e, n in fixes:
+        if re.search(pat, v):
+            if e is not None: es = re.sub(pat, e, es)
+            en = re.sub(pat, n, en)
+    return es.strip(), en.strip()
+# La gente aplica por el enlace oficial: no se publican teléfonos de oficinas.
+PHONE = re.compile(r"\s*(?:Oficina corporativa|Corporate office):\s*\d{3}-\d{3}-\d{4}\.?")
 
 def role_of(t):
     t = t.lower()
@@ -74,26 +109,6 @@ def load_package(path):
         for n in os.listdir(path): files[n] = open(os.path.join(path, n), "rb").read()
     return files
 
-PAT = re.compile(rb"\((Canal de contrataci\\363n|Hiring contact): ((?:[^()\\]|\\.)*)\) Tj")
-def redact(data):
-    import pypdf
-    r = pypdf.PdfReader(io.BytesIO(data)); w = pypdf.PdfWriter(clone_from=r); n = 0
-    for pg in w.pages:
-        c = pg.get_contents(); d = c.get_data()
-        def sub(m):
-            nonlocal n
-            if re.search(rb"no publicados|not published", m.group(2)): return m.group(0)
-            n += 1
-            es = m.group(1).startswith(b"Canal")
-            return b"(" + m.group(1) + b": " + (b"formulario oficial individual de la empresa" if es else b"individual official company form") + b") Tj"
-        d2 = PAT.sub(sub, d)
-        if d2 != d: c.set_data(d2); pg.replace_contents(c)
-    w.add_metadata({"/Author": "Fly Electric Solutions LLC"})
-    out = io.BytesIO(); w.write(out); out = out.getvalue()
-    text = b"".join(p.get_contents().get_data() for p in pypdf.PdfReader(io.BytesIO(out)).pages)
-    leak = re.findall(rb"\d{3}-\d{3}-\d{4}|[\w.]+@[\w-]+\.(?:com|org|net)", text)
-    return out, n, leak
-
 def main():
     pkg = sys.argv[1]
     fecha = sys.argv[sys.argv.index("--fecha") + 1] if "--fecha" in sys.argv else None
@@ -132,11 +147,19 @@ def main():
                     if rid and ts and not (r.get("Dictamen", "").lower().startswith("excluida")): ver.setdefault(rid, []).append(ts)
     NP = ("no publicado", "not published", "")
     def pub(v): return v and v.strip().lower() not in NP and not v.strip().lower().startswith("no publicado")
-    seen_url, seen_id, jobs, dups = set(), set(), [], []
+    seen_url, seen_id, jobs, dups, excluded = set(), set(), [], [], []
     for r in rows:
         rid, url = r["requisition_id"].strip(), r["application_url"].strip()
+        if rid in OVR.get("exclude", {}): excluded.append(f"{r['company']} · {r['title_es']} · {rid}"); continue
         if not url or url in seen_url or rid in seen_id: dups.append(rid); continue
         seen_url.add(url); seen_id.add(rid)
+        for k in ("conditions_es", "conditions_en", "requirements_es", "requirements_en"): r[k] = PHONE.sub("", r[k]).strip()
+        tx = OVR.get("text", {}).get(rid, {})
+        if "cond_es" in tx: r["conditions_es"], r["conditions_en"] = tx["cond_es"], tx["cond_en"]
+        if "req_es" in tx: r["requirements_es"], r["requirements_en"] = tx["req_es"], tx["req_en"]
+        if not ver.get(rid) and (r.get("verified_at") or "").strip(): ver[rid] = [r["verified_at"].strip()]
+        city, cityEn = two(r["location"].strip(), LOC_FIX)
+        pay, payEn = two(r["compensation"].strip(), PAY_FIX)
         role = OVR["role"].get(rid) or role_of(r["title_en"])
         st = OVR["status"].get(rid, {})
         j = {
@@ -147,13 +170,16 @@ def main():
             "new": rid not in old,
             "verified": st.get("date") or (max(ver[rid]) if rid in ver else fecha), "checked": max(ver[rid]) if rid in ver else fecha,
             "title": {"es": r["title_es"].strip(), "en": r["title_en"].strip()},
-            "company": r["company"].strip(), "city": r["location"].strip(),
+            "company": r["company"].strip(), "city": city,
             "req": {"es": r["requirements_es"].strip(), "en": r["requirements_en"].strip()},
-            "pay": r["compensation"].strip() or None,
+            "pay": pay or None,
             "cond": {"es": r["conditions_es"].strip(), "en": r["conditions_en"].strip()} if (r["conditions_es"].strip() or r["conditions_en"].strip()) else None,
             "posted": r["published_date"].strip() or None,
             "url": url,
         }
+        if cityEn != city: j["cityEn"] = cityEn
+        if pay and payEn != pay: j["payEn"] = payEn
+        if j["posted"] and not re.match(r"\d{4}-\d{2}-\d{2}", j["posted"]): j["posted"] = None
         d = det.get(rid)
         if d:
             if pub(d.get("lic_es")): j["lic"] = {"es": d["lic_es"].strip(), "en": d["lic_en"].strip()}
@@ -167,29 +193,28 @@ def main():
     order = {"houston": 0, "dfw": 1, "austin": 2, "amarillo": 3, "otras": 4, "fuera": 5}
     jobs.sort(key=lambda j: (order[j["zone"]], j["company"]))
     retired = [o for k, o in old.items() if k not in seen_id]
-    # PDFs
+    # PDFs: se generan desde las vacantes ya revisadas (tools/fwr_pdf.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fwr_pdf
     os.makedirs(OUT_PDF, exist_ok=True); reps = []
-    counts = {"F": sum(j["grp"] == "F" for j in jobs), "P": sum(j["grp"] == "P" for j in jobs), "ALL": len(jobs)}
-    for key, lang, pat, grp in REPORTS:
-        src = [n for n in files if re.search(pat, n) and n.lower().endswith(".pdf")]
-        if not src: print("FALTA PDF:", pat); continue
-        data, n, leak = redact(files[src[0]])
-        if leak: print("NO SE PUBLICA", src[0], "quedan contactos:", leak[:3]); continue
+    for key, lang, grp in REPORTS:
+        sel = [j for j in jobs if grp == "ALL" or j["grp"] == grp]
         out = f"fly-{key}-{lang}.pdf"
-        open(os.path.join(OUT_PDF, out), "wb").write(data)
-        reps.append({"key": key, "lang": lang, "file": "/informes/" + out, "count": counts[grp], "date": fecha, "redacted": n})
+        fwr_pdf.build(key, sel, fecha, os.path.join(OUT_PDF, out))
+        reps.append({"key": key, "lang": lang, "file": "/informes/" + out, "count": len(sel), "date": fecha})
     block = json.dumps(jobs, ensure_ascii=False, indent=0)
     html = html[:m.start(1)] + block + html[m.end(1):]
     html = re.sub(r'var UPDATED = "[^"]*";', f'var UPDATED = "{fecha}";', html)
-    html = re.sub(r"var REPORTS = /\*REP_DATA\*/\[.*?\];", "var REPORTS = /*REP_DATA*/" + json.dumps([{k: v for k, v in r.items() if k != "redacted"} for r in reps], ensure_ascii=False) + ";", html, flags=re.S)
+    html = re.sub(r"var REPORTS = /\*REP_DATA\*/\[.*?\];", "var REPORTS = /*REP_DATA*/" + json.dumps(reps, ensure_ascii=False) + ";", html, flags=re.S)
     open(HTML, "w", encoding="utf-8").write(html)
     C = collections.Counter
     if ver: print("Fecha individual de verificación en", sum(1 for j in jobs if j["id"] in ver), "de", len(jobs), "vacantes")
     if det: print("Detalle aplicado a", sum(1 for j in jobs if j["id"] in det), "vacantes")
     print(f"Vacantes publicadas: {len(jobs)} (nuevas {sum(j['new'] for j in jobs)}, retiradas {len(retired)}, duplicados quitados {len(dups)})")
+    print("Excluidas (no se publican):", excluded)
     print("Retiradas:", [f"{o['company']} · {o['title']['es']} · {o['id']}" for o in retired])
     for f in ("grp", "role", "zone", "sector", "status"): print(f, dict(C(j[f] for j in jobs)))
-    for r in reps: print("PDF", r["file"], r["count"], "contactos quitados:", r["redacted"])
+    for r in reps: print("PDF", r["file"], r["count"], "vacantes")
 
 if __name__ == "__main__":
     main()

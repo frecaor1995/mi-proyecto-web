@@ -1,9 +1,23 @@
 {
   "_nota": "Datos que el Radar no trae. status: person = revisada por una persona de Fly; emp = confirmada por el empleador. Solo se usan si la vacante sigue en el CSV aprobado.",
   "status": {
-    "5489066008": {"status": "person", "date": "2026-12-08"}
+    "5489066008": {
+      "status": "person",
+      "date": "2026-12-08"
+    }
   },
   "role": {},
   "zone": {},
-  "sector": {}
+  "sector": {},
+  "_nota_exclude": "exclude: requisiciones que NO se publican aunque vengan en el CSV (por ejemplo, ya cerradas). Revisar en cada paquete.",
+  "exclude": {
+    "895721400": "Department of Veterans Affairs · cerró el 11 dic 2026 a las 10:59 PM CT"
+  },
+  "_nota_text": "text: reemplaza campos de una vacante (cond_es, cond_en, req_es, req_en).",
+  "text": {
+    "kGceFZWk3S": {
+      "cond_es": "El formulario pregunta por disponibilidad para viajar y turnos 7×12; no confirma la jornada de la asignación. Overtime disponible.",
+      "cond_en": "Application asks about travel and 7×12 availability; assignment hours are unconfirmed. Overtime available."
+    }
+  }
 }

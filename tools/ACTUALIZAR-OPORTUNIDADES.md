@@ -41,3 +41,16 @@ python3 tools/fwr_import.py ZIP --fecha AAAA-MM-DD \
   --verificacion FLY-BITACORA-REVALIDACION.csv FLY-VACANTES-PUBLICAS-ES-EN-DEFINITIVO.csv FLY-PARTNER-NETWORK-MAESTRO.xlsx
 ```
 Cada vacante muestra la fecha y hora (Houston) más reciente registrada para ella.
+
+
+## Cambios desde el 12 de diciembre de 2026
+
+- **Solo PDF en español.** Los tres informes (`fly-dc-campo-es.pdf`, `fly-dc-prof-es.pdf`, `fly-general-es.pdf`) ya no se copian del paquete: `tools/fwr_pdf.py` los genera a partir de las vacantes revisadas, para que el PDF diga lo mismo que la página. Necesita Playwright en la computadora: `pip install playwright` y `python -m playwright install chromium`.
+- **El paquete basta con el CSV consolidado** (`FLY-VACANTES-PUBLICAS-ES-EN-AAAA-MM-DD-CONSOLIDADO.csv`); la fecha y hora de verificación sale de su columna `verified_at`.
+- **Vacantes que no se publican:** poner su ID en `exclude` de `tools/fwr-overrides.json` (por ejemplo, las que ya cerraron).
+- **Teléfonos de oficinas:** el importador quita automáticamente "Oficina corporativa: …" / "Corporate office: …". La gente aplica por el enlace oficial.
+- **Ubicación y pago en inglés:** si el Radar mezcla español en esos campos, el importador guarda la versión en inglés (`cityEn`, `payEn`); si aparece una frase nueva, agregarla a `LOC_FIX` o `PAY_FIX` en `tools/fwr_import.py`.
+
+Ejemplo (paquete del 11 dic):
+
+    python tools\fwr_import.py fly-workforce-radar\outputs\fwr-conversion-empleos-2026-12-11 --fecha 2026-12-11
