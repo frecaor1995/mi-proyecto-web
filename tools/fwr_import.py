@@ -50,6 +50,8 @@ LOC_FIX = [  # (patrón, español, inglés)
     (r"; confirmar obra al viajar$", None, "; site to be confirmed when traveling"),
     (r"; confirmar obra$", None, "; site to be confirmed"),
     (r"; confirmar asignación$", None, "; assignment to be confirmed"),
+    (r"; base de movilización$", None, "; mobilization base"),
+    (r"; híbrido / hybrid$", "; híbrido", "; hybrid"),
     (r" o ", None, " or "),
 ]
 PAY_FIX = [
@@ -58,6 +60,7 @@ PAY_FIX = [
     (r"/año$", "/año", "/yr"),
     (r" en Andrews/Pecos$", " en Andrews/Pecos", " in Andrews/Pecos"),
     (r" \(Aprendiz / apprentice\)$", " (aprendiz)", " (apprentice)"),
+    (r" \(unidad no publicada / unit not stated\)$", " (unidad no publicada)", " (unit not stated)"),
 ]
 def two(v, fixes):
     es = en = v
@@ -68,6 +71,14 @@ def two(v, fixes):
     return es.strip(), en.strip()
 # La gente aplica por el enlace oficial: no se publican teléfonos de oficinas.
 PHONE = re.compile(r"\s*(?:Oficina corporativa|Corporate office):\s*\d{3}-\d{3}-\d{4}\.?")
+# Nombres y teléfonos de reclutadores: nunca se publican (regla de Fly).
+RECRUIT = re.compile(r"\s*(?:Reclutamiento|Equipo de reclutamiento|Recruiting(?: team)?|Recruiter|Reclutador[a]?)\s*:[^.]*?\d{3}-\d{3}-\d{4}\.?")
+NAMEPHONE = re.compile(r"\s*[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)+,\s*\d{3}-\d{3}-\d{4}\.?")
+ANYPHONE = re.compile(r"\(?\d{3}\)?[-. ]\d{3}-\d{4}|[\w.+-]+@[\w-]+\.[\w.]+")
+def clean(v):
+    v = NAMEPHONE.sub("", RECRUIT.sub("", PHONE.sub("", v)))
+    v = re.sub(r"([^.]{4,}\.)(\s*\1)+", r"\1", v)  # frase repetida
+    return re.sub(r"\s{2,}", " ", v).strip()
 
 def role_of(t):
     t = t.lower()
@@ -153,7 +164,7 @@ def main():
         if rid in OVR.get("exclude", {}): excluded.append(f"{r['company']} · {r['title_es']} · {rid}"); continue
         if not url or url in seen_url or rid in seen_id: dups.append(rid); continue
         seen_url.add(url); seen_id.add(rid)
-        for k in ("conditions_es", "conditions_en", "requirements_es", "requirements_en"): r[k] = PHONE.sub("", r[k]).strip()
+        for k in ("conditions_es", "conditions_en", "requirements_es", "requirements_en"): r[k] = clean(r[k])
         tx = OVR.get("text", {}).get(rid, {})
         if "cond_es" in tx: r["conditions_es"], r["conditions_en"] = tx["cond_es"], tx["cond_en"]
         if "req_es" in tx: r["requirements_es"], r["requirements_en"] = tx["req_es"], tx["req_en"]
@@ -189,6 +200,8 @@ def main():
                     ve = d.get(k + "_es", d.get(k, "")); vn = d.get(k + "_en", d.get(k, ""))
                     if pub(ve): es.append(f"{le}: {ve.strip()}"); en.append(f"{ln}: {vn.strip()}")
                 if es: j["cond"] = {"es": " · ".join(es), "en": " · ".join(en)}
+        left = ANYPHONE.findall(json.dumps(j, ensure_ascii=False).replace(url, ""))
+        if left: sys.exit(f"ALTO: {rid} todavía trae teléfono o correo: {left}")
         jobs.append(j)
     order = {"houston": 0, "dfw": 1, "austin": 2, "amarillo": 3, "otras": 4, "fuera": 5}
     jobs.sort(key=lambda j: (order[j["zone"]], j["company"]))
