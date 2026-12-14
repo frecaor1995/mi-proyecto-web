@@ -42,6 +42,7 @@ jobs:
           cp logo-blanco.png _site/ || true
           cp logo-original.jpg _site/ || true
           cp logo-oficial.png _site/ || true
+          cp logo-houston.png _site/ || true
           cp favicon.png _site/ || true
           cp apple-touch-icon.png _site/ || true
 

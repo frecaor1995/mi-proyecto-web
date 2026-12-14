@@ -56,7 +56,7 @@ def build(key, jobs, edicion, out):
         groups = [("Data Centers y misión crítica", [j for j in jobs if j["sector"] == "dc"]),
                   ("Alternativas eléctricas afines", [j for j in jobs if j["sector"] != "dc"])]
     body = "".join(f'<h2>{g} <small>{len(js)}</small></h2>' + "".join(card(j) for j in js) for g, js in groups if js)
-    logo = base64.b64encode(open(os.path.join(ROOT, "logo-blanco.png"), "rb").read()).decode()
+    logo = base64.b64encode(open(os.path.join(ROOT, "logo-houston.png"), "rb").read()).decode()
     doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
 @page{{size:Letter;margin:0.95in 0.6in 0.7in}}
 body{{font-family:Helvetica,Arial,sans-serif;color:#1b1a17;font-size:9.6pt;margin:0}}
@@ -73,7 +73,7 @@ dl{{display:grid;grid-template-columns:95px 1fr;gap:2px 8px;margin:0;font-size:8
 no es agencia de empleo, no cobra nada y no tramita visas ni permisos de trabajo: se aplica directo con la empresa.</div>
 {body}</body></html>"""
     head = f"""<div style="width:100%;margin:0;padding:0;-webkit-print-color-adjust:exact"><div style="background:#1b1a17;height:52px;display:flex;align-items:center;padding:0 0.6in;gap:12px;margin-top:-1px">
-<img src="data:image/png;base64,{logo}" style="height:34px"><span style="color:#fff;font:bold 11px Helvetica,Arial;letter-spacing:.06em">FLY ELECTRIC SOLUTIONS LLC</span></div>
+<img src="data:image/png;base64,{logo}" style="height:44px;width:44px;border-radius:50%"><span style="color:#fff;font:bold 11px Helvetica,Arial;letter-spacing:.06em">FLY ELECTRIC SOLUTIONS LLC</span></div>
 <div style="background:#b88a3f;height:2px"></div></div>"""
     foot = f"""<div style="width:100%;font:8px Helvetica,Arial;color:#666;padding:0 0.6in;display:flex;justify-content:space-between">
 <span>{fecha(edicion).upper()} / HOUSTON, TEXAS · flyelectricsolution.com/oportunidades</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>"""
