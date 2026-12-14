@@ -54,3 +54,13 @@ Cada vacante muestra la fecha y hora (Houston) más reciente registrada para ell
 Ejemplo (paquete del 11 dic):
 
     python tools\fwr_import.py fly-workforce-radar\outputs\fwr-conversion-empleos-2026-12-11 --fecha 2026-12-11
+
+## Cambios del 14 dic 2026
+
+- Paquete usado: `fwr-consolidacion-2026-12-14/FLY-OPORTUNIDADES-WEB-2026-12-14-CONSOLIDADO.zip` (95 vacantes: 80 anteriores vigentes + 15 nuevas). Salen 30: 7 vencidas, 19 con más de 30 días publicadas y 5 con ciudad sin confirmar (ver informe ejecutivo del Radar).
+- El importador ahora quita también nombres y teléfonos de reclutadores ("Reclutamiento:", "Recruiting team:", "Nombre Apellido, ###-###-####") y frases repetidas. Si después de limpiar queda algún teléfono o correo, se detiene con "ALTO".
+- Nuevas traducciones de ubicación y pago: "; base de movilización", "; híbrido / hybrid", "(unidad no publicada / unit not stated)".
+
+```
+python tools\fwr_import.py fly-workforce-radar\outputs\fwr-consolidacion-2026-12-14\FLY-OPORTUNIDADES-WEB-2026-12-14-CONSOLIDADO.zip --fecha 2026-12-14
+```
