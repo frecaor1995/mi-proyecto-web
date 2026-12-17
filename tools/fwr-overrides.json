@@ -11,7 +11,8 @@
   "sector": {},
   "_nota_exclude": "exclude: requisiciones que NO se publican aunque vengan en el CSV (por ejemplo, ya cerradas). Revisar en cada paquete.",
   "exclude": {
-    "895721400": "Department of Veterans Affairs · cerró el 11 dic 2026 a las 10:59 PM CT"
+    "895721400": "Department of Veterans Affairs · cerró el 11 dic 2026 a las 10:59 PM CT",
+    "895587200": "U.S. Navy · cerró el 16 dic 2026 a las 11:59 PM ET"
   },
   "_nota_text": "text: reemplaza campos de una vacante (cond_es, cond_en, req_es, req_en).",
   "text": {
